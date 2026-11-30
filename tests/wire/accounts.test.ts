@@ -23,6 +23,7 @@ describe("AccountsClient", () => {
                     avatarUrl:
                         "https://media.rizamo.com/avatars/acc_01m423bp00fz39kp5pc7m42tsw.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
                     connectionId: "conn_01m45vgww0fym8j2z387bv751k",
+                    login: "facebook",
                     reconnectBy: null,
                     capabilities: [
                         "publish",
@@ -48,6 +49,7 @@ describe("AccountsClient", () => {
                     avatarUrl:
                         "https://media.rizamo.com/avatars/acc_01m42vcqc0e15apwrdjth3v2q5.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
                     connectionId: "conn_01m45vgww0fym8j2z387bv751k",
+                    login: "facebook",
                     reconnectBy: null,
                     capabilities: [
                         "publish",
@@ -72,6 +74,7 @@ describe("AccountsClient", () => {
                     avatarUrl:
                         "https://media.rizamo.com/avatars/acc_01m43kdrr0ebxa6wpz9f3zmaqa.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
                     connectionId: "conn_01m46khy80e47af03s0m80j67p",
+                    login: "facebook",
                     reconnectBy: "2027-06-04T10:00:00Z",
                     capabilities: ["publish", "comments", "analytics", "music"],
                     formats: ["video", "photo"],
@@ -88,6 +91,7 @@ describe("AccountsClient", () => {
                     avatarUrl:
                         "https://media.rizamo.com/avatars/acc_01m44bet40enpr62nh6w01e67r.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
                     connectionId: "conn_01m4sccw00ex6sbpbhbcwztj4d",
+                    login: "facebook",
                     reconnectBy: "2027-01-28T10:00:00Z",
                     capabilities: ["publish", "delete_posts", "comments", "analytics"],
                     formats: ["feed", "carousel"],
@@ -213,6 +217,7 @@ describe("AccountsClient", () => {
             avatarUrl:
                 "https://media.rizamo.com/avatars/acc_01m423bp00fz39kp5pc7m42tsw.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
             connectionId: "conn_01m45vgww0fym8j2z387bv751k",
+            login: "facebook",
             reconnectBy: null,
             capabilities: [
                 "publish",
@@ -540,6 +545,7 @@ describe("AccountsClient", () => {
             avatarUrl:
                 "https://media.rizamo.com/avatars/acc_01m423bp00fz39kp5pc7m42tsw.jpg?exp=1762437600&sig=b3Jp1Wq0kz8fLx2mQe7Rt5uYc9NvH4aD6sGj3hKl0Po",
             connectionId: "conn_01m45vgww0fym8j2z387bv751k",
+            login: "facebook",
             reconnectBy: null,
             capabilities: [
                 "publish",
