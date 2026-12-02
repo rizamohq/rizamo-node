@@ -22,7 +22,7 @@ export interface PostTarget {
     /** pending: waiting for its time. publishing: going out now. unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */
     status: PostTarget.Status;
     url: string | null;
-    /** Why it failed or is unknown. On a published target, what to know about it: a chain stopped partway, a YouTube video still processing when Rizamo last asked, or a thumbnail YouTube did not take. Null otherwise. */
+    /** Why it failed or is unknown. On a published target, what to know about it: a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without. Null otherwise. */
     error: string | null;
     /** After the post is deleted: removed from the network, not_supported (still live there, analytics keep flowing), failed (the network refused or did not answer: `error` says why, and deleting the post again tries again) or kept (still live there: the post moved to Deleted because its account was removed from Rizamo, which never deletes anything on the network). Null otherwise. */
     removal: PostTarget.Removal | null;

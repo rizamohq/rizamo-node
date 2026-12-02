@@ -35,6 +35,7 @@ export * from "./MusicTrack.js";
 export * from "./Network.js";
 export * from "./NetworkPost.js";
 export * from "./NetworkPostTimeline.js";
+export * from "./Place.js";
 export * from "./Post.js";
 export * from "./PostDetails.js";
 export * from "./PostFormat.js";

@@ -1245,6 +1245,263 @@ describe("AccountsClient", () => {
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });
 
+    test("searchPlaces (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    id: "112098765432101",
+                    name: "Jardim da Estrela",
+                    address: {
+                        street: "Praça da Estrela",
+                        city: "Lisbon",
+                        state: null,
+                        zip: "1200-667",
+                        country: "Portugal",
+                        latitude: 38.7139,
+                        longitude: -9.1597,
+                    },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m423bp00fz39kp5pc7m42tsw/places")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.searchPlaces({
+            id: "acc_01m423bp00fz39kp5pc7m42tsw",
+            q: "Jardim da Estrela Lisboa",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("searchPlaces (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("searchPlaces (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("searchPlaces (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("searchPlaces (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("searchPlaces (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.UnprocessableEntityError);
+    });
+
+    test("searchPlaces (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("searchPlaces (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("searchPlaces (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("searchPlaces (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("searchPlaces (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/places")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPlaces({
+                id: "id",
+                q: "xy",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
     test("removal (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });

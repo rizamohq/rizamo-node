@@ -24,7 +24,7 @@ export namespace TargetOptions {
         coverOffsetMs?: number | undefined;
         /** Feed posts, carousels and reels: up to 3 usernames invited as collaborators. Not sent on stories. */
         collaborators?: string[] | undefined;
-        /** Feed posts, carousels and reels: a Facebook Page id used as the location. Not sent on stories. */
+        /** Feed posts, carousels and reels: the id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the location. A Page Instagram does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not sent on stories. */
         locationId?: string | undefined;
         /** Feed images taller than 9:16 or wider than 1.91:1, which Instagram refuses: fill keeps all of the image over a blurred copy of itself (default), crop cuts it to the nearest shape. */
         fit?: Instagram.Fit | undefined;
@@ -86,7 +86,7 @@ export namespace TargetOptions {
         link?: string | undefined;
         /** Link posts (a feed post with `link` and no files): a button under the link card that opens the post's `link`, as Meta asks, so its clicks count with the card's. Not on photos, videos, reels or stories. Set before the post goes out: Meta cannot change it on a live post. */
         callToAction?: Facebook.CallToAction | undefined;
-        /** A Facebook Page id with a location, tagged as the post's place: feed posts (text, a link or photos) and reels. Not on a feed video or a story. */
+        /** The id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the post's place: feed posts (text, a link or photos) and reels. A Page Facebook does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not on a feed video or a story. */
         locationId?: string | undefined;
         /** Reels: labels the reel as made or edited with AI. Facebook's API takes the label on reels only. */
         isAiGenerated?: boolean | undefined;
