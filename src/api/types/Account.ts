@@ -16,7 +16,7 @@ export interface Account {
     avatarUrl: string | null;
     /** The login this account came through. One login can bring several accounts, and one reconnect fixes them all. */
     connectionId: string;
-    /** The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Messages, and the comment automations that send them, need the Facebook login: with Instagram's own login Meta refuses them for now, so connect the account through its Facebook Page for them (it keeps its posts and automations). */
+    /** The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Both read and answer messages and run comment automations. */
     login: Account.Login;
     /** When the network will end access unless someone logs in again (TikTok: a year after the first login; LinkedIn: 60 days after each login; Threads: 90 days after the login, moved on while Rizamo refreshes a public profile's token). */
     reconnectBy: string | null;
@@ -34,7 +34,7 @@ export namespace Account {
         Disconnected: "disconnected",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
-    /** The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Messages, and the comment automations that send them, need the Facebook login: with Instagram's own login Meta refuses them for now, so connect the account through its Facebook Page for them (it keeps its posts and automations). */
+    /** The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Both read and answer messages and run comment automations. */
     export const Login = {
         Facebook: "facebook",
         Instagram: "instagram",
