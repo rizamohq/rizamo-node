@@ -13,7 +13,7 @@ export interface ListCommentAutomationsRequest {
     profileId?: string;
     /** Only this account's (`acc_`). */
     accountId?: string;
-    /** Paused: comments are not answered, and those that arrive meanwhile never will be. */
+    /** Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`. */
     status?: Rizamo.ListCommentAutomationsRequestStatus;
     /** How many to return. Left out: every one. */
     limit?: number;

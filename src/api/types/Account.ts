@@ -43,6 +43,7 @@ export namespace Account {
         Youtube: "youtube",
         Linkedin: "linkedin",
         Google: "google",
+        Bluesky: "bluesky",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
 }

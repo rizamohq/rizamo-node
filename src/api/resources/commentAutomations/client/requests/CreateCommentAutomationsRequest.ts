@@ -45,6 +45,8 @@ export interface CreateCommentAutomationsRequest {
     networkPostId?: string | null;
     /** Or one Rizamo post (`post_`) with a target on the account, scheduled or live: it starts once the post is live there. It cannot change. */
     postId?: string | null;
+    /** Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused. */
+    answerRecent?: boolean;
 }
 
 export namespace CreateCommentAutomationsRequest {

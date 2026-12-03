@@ -160,7 +160,7 @@ export class CommentAutomationsClient {
     }
 
     /**
-     * A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An Instagram account connected with Instagram login is refused too (422 `capability_missing`), as is resuming an automation on one: that login cannot send private messages yet, so connect the account through its Facebook Page, which keeps its automations.
+     * A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
      *
      * @param {Rizamo.CreateCommentAutomationsRequest} request
      * @param {CommentAutomationsClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
@@ -476,7 +476,7 @@ export class CommentAutomationsClient {
     }
 
     /**
-     * The account and post cannot change. Pausing stops it at once; comments made while it is paused are never answered. Resuming starts from then.
+     * The account and post cannot change. Pausing stops it at once; comments made while it is paused are not answered. Resuming starts from then, unless `answerRecent` asks for the last 7 days' too.
      *
      * @param {Rizamo.UpdateCommentAutomationsRequest} request
      * @param {CommentAutomationsClient.RequestOptions} requestOptions - Request-specific configuration.

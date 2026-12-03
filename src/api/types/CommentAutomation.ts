@@ -8,7 +8,7 @@ export interface CommentAutomation {
     accountId: string;
     network: Rizamo.Network;
     name: string;
-    /** Paused: comments are not answered, and those that arrive meanwhile never will be. */
+    /** Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`. */
     status: CommentAutomation.Status;
     /** Why Rizamo paused it, such as a permission Meta refused or a link of the message that stopped working: fix it, then resume. Null when it is active or someone paused it. */
     pausedReason: string | null;
@@ -43,7 +43,7 @@ export interface CommentAutomation {
 }
 
 export namespace CommentAutomation {
-    /** Paused: comments are not answered, and those that arrive meanwhile never will be. */
+    /** Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`. */
     export const Status = {
         Active: "active",
         Paused: "paused",
@@ -118,6 +118,8 @@ export namespace CommentAutomation {
         expired: number;
         /** Skipped, failed and expired runs by reason, most first. */
         failures: Stats.Failures.Item[];
+        /** Comments on its posts that had none of its keywords and that no other automation answered: people may be writing another word. Counted from 2026-12-03. */
+        unmatched: number;
         /** Clicks on the message's Rizamo links. Null while clicks are not counted. */
         linkClicks: number | null;
         /** Null when the automation has no follow gate and never had runs with one. */

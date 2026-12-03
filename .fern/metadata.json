@@ -36,10 +36,10 @@
             }
         }
     },
-    "originGitCommit": "6bedf7e360b0e13d962d98a1706968bc33beb502",
+    "originGitCommit": "6b062b0468dfa0811fefc356ef115805298f225e",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "1.8.0",
+    "requestedVersion": "1.9.0",
     "ciProvider": "github",
-    "sdkVersion": "1.8.0"
+    "sdkVersion": "1.9.0"
 }
