@@ -6,7 +6,7 @@ export interface CommentAutomationTest {
     reason: string;
     /** The keyword that matched. */
     keyword: string | null;
-    /** The first private reply, as it would go out: the message with its Rizamo links, or the follow gate's ask. */
+    /** The first private reply, as it would go out: the message with its Rizamo links (the first of its texts), or the follow gate's ask. `{{username}}` stays as written, as a test has no commenter. */
     privateReply: CommentAutomationTest.PrivateReply | null;
     /** Follow gate: the message sent once they reply as a follower. */
     afterFollow: CommentAutomationTest.AfterFollow | null;
@@ -20,8 +20,10 @@ export interface CommentAutomationTest {
 export namespace CommentAutomationTest {
     export interface PrivateReply {
         text: string;
-        /** One button inside the message, under the text. Null for text alone. */
+        /** The button inside the message, under the text. Null for text alone. */
         button: PrivateReply.Button | null;
+        /** The other link buttons, under the first. Left out when there are none. */
+        moreButtons?: PrivateReply.MoreButtons.Item[] | undefined;
     }
 
     export namespace PrivateReply {
@@ -30,12 +32,23 @@ export namespace CommentAutomationTest {
             /** Where it opens: the Rizamo link, or the address while clicks are not counted. Null for the follow gate's button, whose tap sends its title as their reply. */
             url: string | null;
         }
+
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                title: string;
+                url: string;
+            }
+        }
     }
 
     export interface AfterFollow {
         text: string;
-        /** One button inside the message, under the text. Null for text alone. */
+        /** The button inside the message, under the text. Null for text alone. */
         button: AfterFollow.Button | null;
+        /** The other link buttons, under the first. Left out when there are none. */
+        moreButtons?: AfterFollow.MoreButtons.Item[] | undefined;
     }
 
     export namespace AfterFollow {
@@ -44,12 +57,23 @@ export namespace CommentAutomationTest {
             /** Where it opens: the Rizamo link, or the address while clicks are not counted. Null for the follow gate's button, whose tap sends its title as their reply. */
             url: string | null;
         }
+
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                title: string;
+                url: string;
+            }
+        }
     }
 
     export interface Reminder {
         text: string;
-        /** One button inside the message, under the text. Null for text alone. */
+        /** The button inside the message, under the text. Null for text alone. */
         button: Reminder.Button | null;
+        /** The other link buttons, under the first. Left out when there are none. */
+        moreButtons?: Reminder.MoreButtons.Item[] | undefined;
     }
 
     export namespace Reminder {
@@ -57,6 +81,15 @@ export namespace CommentAutomationTest {
             title: string;
             /** Where it opens: the Rizamo link, or the address while clicks are not counted. Null for the follow gate's button, whose tap sends its title as their reply. */
             url: string | null;
+        }
+
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                title: string;
+                url: string;
+            }
         }
     }
 }

@@ -160,7 +160,7 @@ export class CommentAutomationsClient {
     }
 
     /**
-     * A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+     * A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
      *
      * @param {Rizamo.CreateCommentAutomationsRequest} request
      * @param {CommentAutomationsClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
@@ -190,6 +190,7 @@ export class CommentAutomationsClient {
      *         },
      *         publicReplies: ["Sent it to your messages!", "Check your DMs!"],
      *         markDone: true,
+     *         directMessages: true,
      *         accountId: "acc_01m423bp00fz39kp5pc7m42tsw",
      *         networkPostId: "npost_01m4fkyer0em9939e5rz4f89v7"
      *     })
@@ -582,7 +583,7 @@ export class CommentAutomationsClient {
     }
 
     /**
-     * One run per matched comment, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
+     * One run per matched comment or direct message, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
      *
      * @param {Rizamo.RunsCommentAutomationsRequest} request
      * @param {CommentAutomationsClient.RequestOptions} requestOptions - Request-specific configuration.

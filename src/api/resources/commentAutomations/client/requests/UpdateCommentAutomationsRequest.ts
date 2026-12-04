@@ -18,9 +18,9 @@ export interface UpdateCommentAutomationsRequest {
     match?: UpdateCommentAutomationsRequest.Match;
     /** A comment with any of these, as whole words, never triggers it. */
     exclude?: string[];
-    /** The private reply: its text, and the link behind a button. */
+    /** The private reply: its text, and up to 3 links behind buttons. */
     message?: UpdateCommentAutomationsRequest.Message;
-    /** Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. */
+    /** Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook. */
     publicReplies?: string[];
     /** Mark the comment's thread done once the private reply went out. */
     markDone?: boolean;
@@ -28,6 +28,8 @@ export interface UpdateCommentAutomationsRequest {
     followGate?: UpdateCommentAutomationsRequest.FollowGate | null;
     /** One message per person for this automation, however many times they comment. */
     oncePerPerson?: boolean;
+    /** Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. */
+    directMessages?: boolean;
     /** UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them. */
     utm?: UpdateCommentAutomationsRequest.Utm | null;
     /** paused stops it at once: comments made while it is paused are not answered, unless it resumes with answerRecent. active resumes it from then. */
@@ -46,19 +48,36 @@ export namespace UpdateCommentAutomationsRequest {
     export type Match = (typeof Match)[keyof typeof Match];
 
     /**
-     * The private reply: its text, and the link behind a button.
+     * The private reply: its text, and up to 3 links behind buttons.
      */
     export interface Message {
-        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). */
+        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
         text: string;
+        /** Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`. */
+        moreTexts?: string[] | undefined;
         /** Behind a button under the text, as a Rizamo link that counts clicks. Null for none: the message is the text alone. */
         link: string | null;
         /** The button's title, up to 20 characters, such as "Get the guide". Left out: Open link on a new automation, the title it had on an update. Shown only with a link. */
         button?: string | undefined;
+        /** Up to 2 more link buttons under the first, each with its own link and clicks. They need `link`. Left out: none on a new automation, those it had on an update that keeps a link. */
+        moreButtons?: Message.MoreButtons.Item[] | undefined;
+    }
+
+    export namespace Message {
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                /** Up to 20 characters, such as "Book a table". */
+                title: string;
+                /** Where it opens, as a Rizamo link of its own that counts clicks. A different address from the other buttons. */
+                link: string;
+            }
+        }
     }
 
     export interface FollowGate {
-        /** The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written. */
+        /** The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written, with `{{username}}` filled in. */
         ask: string;
         /** Sent once, above the button, when they reply without following. The next reply is checked again. Up to 640 characters, sent as written. */
         reminder: string;

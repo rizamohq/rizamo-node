@@ -12,11 +12,15 @@ export interface CommentAutomation {
     status: CommentAutomation.Status;
     /** Why Rizamo paused it, such as a permission Meta refused or a link of the message that stopped working: fix it, then resume. Null when it is active or someone paused it. */
     pausedReason: string | null;
-    /** Only comments on this post on the network (`List posts on the networks`). Null with `postId` null: every post of the account, new ones too. */
+    /** Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too. */
     networkPostId: string | null;
     /** Only comments on this Rizamo post, on the account: it can be scheduled, and the automation starts when it goes live there. */
     postId: string | null;
-    /** False while its Rizamo post is not live on the account yet. */
+    /** Waiting for the account's next post: the first one published after the automation started, in Rizamo or anywhere else (stories aside), becomes its `networkPostId`, and this turns false. */
+    nextPost: boolean;
+    /** Also answers people who send the account a direct message with one of the keywords, once each. */
+    directMessages: boolean;
+    /** False while its post is not live on the account yet: its Rizamo post, or the next one (`nextPost`). Direct messages are answered all the same. */
     armed: boolean;
     /** Any of them triggers it. Empty: every comment. */
     keywords: string[];
@@ -58,12 +62,29 @@ export namespace CommentAutomation {
     export type Match = (typeof Match)[keyof typeof Match];
 
     export interface Message {
-        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). */
+        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
         text: string;
+        /** Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`. */
+        moreTexts?: string[] | undefined;
         /** Behind a button under the text, as a Rizamo link that counts clicks. Null for none: the message is the text alone. */
         link: string | null;
         /** The button's title, up to 20 characters, such as "Get the guide". Left out: Open link on a new automation, the title it had on an update. Shown only with a link. */
         button?: string | undefined;
+        /** Up to 2 more link buttons under the first, each with its own link and clicks. They need `link`. Left out: none on a new automation, those it had on an update that keeps a link. */
+        moreButtons?: Message.MoreButtons.Item[] | undefined;
+    }
+
+    export namespace Message {
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                /** Up to 20 characters, such as "Book a table". */
+                title: string;
+                /** Where it opens, as a Rizamo link of its own that counts clicks. A different address from the other buttons. */
+                link: string;
+            }
+        }
     }
 
     export type Links = Links.Item[];
@@ -76,6 +97,8 @@ export namespace CommentAutomation {
             shortUrl: string;
             /** The Rizamo link. Null while clicks are not counted. */
             linkId: string | null;
+            /** Clicks on this Rizamo link. Null while clicks are not counted. An address whose UTM tags change gets a new link, from zero: `linkClicks` in the numbers adds up every one. */
+            clicks: number | null;
         }
     }
 
@@ -96,7 +119,7 @@ export namespace CommentAutomation {
     }
 
     export interface FollowGate {
-        /** The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written. */
+        /** The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written, with `{{username}}` filled in. */
         ask: string;
         /** Sent once, above the button, when they reply without following. The next reply is checked again. Up to 640 characters, sent as written. */
         reminder: string;
@@ -105,7 +128,7 @@ export namespace CommentAutomation {
     }
 
     export interface Stats {
-        /** Comments that matched. */
+        /** Comments that matched, and direct messages with `directMessages`. */
         triggered: number;
         /** People who got the message with the link. */
         sent: number;
@@ -135,13 +158,13 @@ export namespace CommentAutomation {
 
         export namespace Failures {
             export interface Item {
-                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
+                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
                 reason: Item.Reason;
                 count: number;
             }
 
             export namespace Item {
-                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
+                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
                 export const Reason = {
                     AlreadySent: "already_sent",
                     TooOld: "too_old",
