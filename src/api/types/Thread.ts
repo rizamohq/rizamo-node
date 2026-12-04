@@ -17,7 +17,7 @@ export interface Thread {
     postId: string | null;
     /** Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. */
     networkPostId: string | null;
-    /** The newest message's text, empty when that message has none. */
+    /** The newest message's text, or what it is when it has none (`Photo`, `Story mention`). Empty when the network does not say. */
     preview: string;
     lastMessageAt: string;
     unread: boolean;
@@ -25,7 +25,7 @@ export interface Thread {
     assignee: Rizamo.Actor | null;
     /** Not computed yet: always `neutral` until Rizamo reads sentiment, so do not rely on it. */
     sentiment: Thread.Sentiment;
-    /** Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null for comments, which have none. */
+    /** Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments. */
     replyWindowEndsAt: string | null;
 }
 

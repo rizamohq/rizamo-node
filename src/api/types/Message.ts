@@ -8,6 +8,8 @@ export interface Message {
     direction: Message.Direction;
     /** Empty when the network does not share it, as Instagram does not for GIF and sticker comments, or when the message is only an attachment. */
     text: string;
+    /** Private messages without text: what came instead, read moments after the message. Empty for every other message, and when the network does not share it, as Instagram does not for voice messages, stickers, GIFs and some shared posts. */
+    attachments: Message.Attachments.Item[];
     at: string;
     sentBy: Rizamo.Actor | null;
     /** Who wrote it, when not the thread's contact or the account: another person replying in a comment thread. */
@@ -30,6 +32,34 @@ export namespace Message {
         Out: "out",
     } as const;
     export type Direction = (typeof Direction)[keyof typeof Direction];
+    export type Attachments = Attachments.Item[];
+
+    export namespace Attachments {
+        export interface Item {
+            /** `audio` is a voice message, `post` and `reel` are ones the person shared, and `story_mention` is a story that mentions the account. */
+            type: Item.Type;
+            /** The network's own link to it. It expires: after 24 hours for a story, within days for most files. Null when the network gives none, or once it ended. */
+            url: string | null;
+            /** A video's still, as the network's own link. Null for every other type. */
+            previewUrl: string | null;
+        }
+
+        export namespace Item {
+            /** `audio` is a voice message, `post` and `reel` are ones the person shared, and `story_mention` is a story that mentions the account. */
+            export const Type = {
+                Image: "image",
+                Video: "video",
+                Audio: "audio",
+                Sticker: "sticker",
+                File: "file",
+                Post: "post",
+                Reel: "reel",
+                StoryMention: "story_mention",
+            } as const;
+            export type Type = (typeof Type)[keyof typeof Type];
+        }
+    }
+
     export const Delivery = {
         Sending: "sending",
         Sent: "sent",

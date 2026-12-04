@@ -12,12 +12,14 @@ export interface CommentAutomation {
     status: CommentAutomation.Status;
     /** Why Rizamo paused it, such as a permission Meta refused or a link of the message that stopped working: fix it, then resume. Null when it is active or someone paused it. */
     pausedReason: string | null;
-    /** Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too. */
+    /** Only comments on this post on the network (`List posts on the networks`). Null with `postId` null, and `nextPost` and `storyMentions` false: every post of the account, new ones too. */
     networkPostId: string | null;
     /** Only comments on this Rizamo post, on the account: it can be scheduled, and the automation starts when it goes live there. */
     postId: string | null;
     /** Waiting for the account's next post: the first one published after the automation started, in Rizamo or anywhere else (stories aside), becomes its `networkPostId`, and this turns false. */
     nextPost: boolean;
+    /** Answers people who mention the Instagram account in a story, once a day each, instead of comments. */
+    storyMentions: boolean;
     /** Also answers people who send the account a direct message with one of the keywords, once each. */
     directMessages: boolean;
     /** False while its post is not live on the account yet: its Rizamo post, or the next one (`nextPost`). Direct messages are answered all the same. */
@@ -38,6 +40,8 @@ export interface CommentAutomation {
     /** Marks the comment's thread done in the inbox once the private reply went out. */
     markDone: boolean;
     followGate: CommentAutomation.FollowGate | null;
+    /** The first message has only a button; the message goes out once they tap it or write back. Null: the message goes at once. */
+    tapFirst: CommentAutomation.TapFirst | null;
     /** One message per person for this automation, however many times they comment. On by default. */
     oncePerPerson: boolean;
     stats: CommentAutomation.Stats;
@@ -127,17 +131,24 @@ export namespace CommentAutomation {
         button?: string | undefined;
     }
 
+    export interface TapFirst {
+        /** The first private reply, sent instead of the message, above the button: say what they get, such as "Your guide is ready". Up to 640 characters, sent as written, with `{{username}}` as the commenter's name. */
+        text: string;
+        /** The button under it, up to 20 characters: tapping it sends its title as their reply, and any reply gets the message. Left out: Send it to me on a new automation, the title it had on an update. */
+        button?: string | undefined;
+    }
+
     export interface Stats {
-        /** Comments that matched, and direct messages with `directMessages`. */
+        /** Comments that matched, direct messages with `directMessages`, and stories with `storyMentions`. */
         triggered: number;
         /** People who got the message with the link. */
         sent: number;
-        /** Matched comments still on their way, and people the follow gate is waiting on. */
+        /** Matched comments still on their way, and people whose reply it waits for: the follow gate's, or a tap on the first message's button. */
         waiting: number;
         /** Matched comments not answered: the person already got it, or the comment was too old. */
         skipped: number;
         failed: number;
-        /** People the follow gate waited on in vain: no reply within 7 days. triggered is sent, waiting, skipped, failed and expired added up. */
+        /** People who never replied to the follow gate, or never tapped the first message's button, within 7 days. triggered is sent, waiting, skipped, failed and expired added up. */
         expired: number;
         /** Skipped, failed and expired runs by reason, most first. */
         failures: Stats.Failures.Item[];
@@ -147,6 +158,8 @@ export namespace CommentAutomation {
         linkClicks: number | null;
         /** Null when the automation has no follow gate and never had runs with one. */
         followGate: Stats.FollowGate | null;
+        /** Null when the automation does not ask people to tap first and never had runs that did. */
+        tapFirst: Stats.TapFirst | null;
         /** Messages the account sent through automations in the last 24 hours, against the daily cap. */
         sentToday: number;
         /** Messages an account sends through automations in 24 hours at most; more wait for room, within Meta's 7 days. */
@@ -183,6 +196,14 @@ export namespace CommentAutomation {
             followed: number;
             /** People who replied without following and got the reminder. */
             reminded: number;
+            expired: number;
+        }
+
+        export interface TapFirst {
+            /** People who got the first message, with the button. */
+            asked: number;
+            /** People who tapped it, or wrote back, and got the message. */
+            tapped: number;
             expired: number;
         }
     }

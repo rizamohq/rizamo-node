@@ -26,6 +26,8 @@ export interface UpdateCommentAutomationsRequest {
     markDone?: boolean;
     /** Instagram only. The private reply asks them to follow and reply, with a button that replies for them; their reply gets the message if they follow, or the reminder once. */
     followGate?: UpdateCommentAutomationsRequest.FollowGate | null;
+    /** Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once. */
+    tapFirst?: UpdateCommentAutomationsRequest.TapFirst | null;
     /** One message per person for this automation, however many times they comment. */
     oncePerPerson?: boolean;
     /** Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. */
@@ -82,6 +84,13 @@ export namespace UpdateCommentAutomationsRequest {
         /** Sent once, above the button, when they reply without following. The next reply is checked again. Up to 640 characters, sent as written. */
         reminder: string;
         /** The button under the ask and the reminder, up to 20 characters: tapping it sends its title as their reply, and any reply opens the gate. Left out: I'm following on a new automation, the title it had on an update. */
+        button?: string | undefined;
+    }
+
+    export interface TapFirst {
+        /** The first private reply, sent instead of the message, above the button: say what they get, such as "Your guide is ready". Up to 640 characters, sent as written, with `{{username}}` as the commenter's name. */
+        text: string;
+        /** The button under it, up to 20 characters: tapping it sends its title as their reply, and any reply gets the message. Left out: Send it to me on a new automation, the title it had on an update. */
         button?: string | undefined;
     }
 

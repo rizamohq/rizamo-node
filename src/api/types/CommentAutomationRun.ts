@@ -3,7 +3,7 @@
 export interface CommentAutomationRun {
     id: string;
     automationId: string;
-    /** What they wrote: a comment, or a direct message (`directMessages`), which `commentId`, `comment` and `commentedAt` then are. */
+    /** What they did: a comment, a direct message (`directMessages`) or a story that mentions the account (`storyMentions`, whose `comment` is empty). `commentId` and `commentedAt` are then that message's. */
     trigger: CommentAutomationRun.Trigger;
     /** The comment's thread in the inbox, or the direct message's. It may be gone: deleting a thread's first comment deletes the thread (`Delete a comment`), and `Get a thread` then answers not found. */
     threadId: string;
@@ -15,7 +15,7 @@ export interface CommentAutomationRun {
     comment: string;
     commenter: CommentAutomationRun.Commenter;
     commentedAt: string;
-    /** pending: going out within minutes. waiting: the follow gate asked and waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
+    /** pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
     status: CommentAutomationRun.Status;
     /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
     reason: CommentAutomationRun.Reason | null;
@@ -23,6 +23,8 @@ export interface CommentAutomationRun {
     error: string | null;
     /** Where the person is in the follow gate. Null without one. */
     followGate: CommentAutomationRun.FollowGate | null;
+    /** Whether they tapped the button of the first message. Null when the automation did not ask them to. */
+    tapFirst: CommentAutomationRun.TapFirst | null;
     /** The public reply posted under the comment. */
     publicReply: string | null;
     /** When the message with the link went out. */
@@ -31,10 +33,11 @@ export interface CommentAutomationRun {
 }
 
 export namespace CommentAutomationRun {
-    /** What they wrote: a comment, or a direct message (`directMessages`), which `commentId`, `comment` and `commentedAt` then are. */
+    /** What they did: a comment, a direct message (`directMessages`) or a story that mentions the account (`storyMentions`, whose `comment` is empty). `commentId` and `commentedAt` are then that message's. */
     export const Trigger = {
         Comment: "comment",
         Message: "message",
+        StoryMention: "story_mention",
     } as const;
     export type Trigger = (typeof Trigger)[keyof typeof Trigger];
 
@@ -43,7 +46,7 @@ export namespace CommentAutomationRun {
         handle: string;
     }
 
-    /** pending: going out within minutes. waiting: the follow gate asked and waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
+    /** pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
     export const Status = {
         Pending: "pending",
         Waiting: "waiting",
@@ -69,4 +72,10 @@ export namespace CommentAutomationRun {
         Expired: "expired",
     } as const;
     export type FollowGate = (typeof FollowGate)[keyof typeof FollowGate];
+    export const TapFirst = {
+        Asked: "asked",
+        Tapped: "tapped",
+        Expired: "expired",
+    } as const;
+    export type TapFirst = (typeof TapFirst)[keyof typeof TapFirst];
 }

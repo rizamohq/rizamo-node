@@ -12,6 +12,7 @@ export interface TargetOptions {
     youtube?: TargetOptions.Youtube | undefined;
     google?: TargetOptions.Google | undefined;
     pinterest?: TargetOptions.Pinterest | undefined;
+    bluesky?: TargetOptions.Bluesky | undefined;
 }
 
 export namespace TargetOptions {
@@ -370,5 +371,10 @@ export namespace TargetOptions {
         boardId?: string | undefined;
         title?: string | undefined;
         link?: string | undefined;
+    }
+
+    export interface Bluesky {
+        /** Posts without files: the preview card of the first link in the text. Left out, the post has it; false leaves it out, in every post of a thread. */
+        linkCard?: boolean | undefined;
     }
 }

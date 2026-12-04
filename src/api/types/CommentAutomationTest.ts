@@ -8,6 +8,8 @@ export interface CommentAutomationTest {
     keyword: string | null;
     /** The first private reply, as it would go out: the message with its Rizamo links (the first of its texts), or the follow gate's ask. `{{username}}` stays as written, as a test has no commenter. */
     privateReply: CommentAutomationTest.PrivateReply | null;
+    /** `tapFirst`: the message sent once they tap the button or write back. */
+    afterTap: CommentAutomationTest.AfterTap | null;
     /** Follow gate: the message sent once they reply as a follower. */
     afterFollow: CommentAutomationTest.AfterFollow | null;
     /** Follow gate: sent once if they reply without following. */
@@ -27,6 +29,31 @@ export namespace CommentAutomationTest {
     }
 
     export namespace PrivateReply {
+        export interface Button {
+            title: string;
+            /** Where it opens: the Rizamo link, or the address while clicks are not counted. Null for the follow gate's button, whose tap sends its title as their reply. */
+            url: string | null;
+        }
+
+        export type MoreButtons = MoreButtons.Item[];
+
+        export namespace MoreButtons {
+            export interface Item {
+                title: string;
+                url: string;
+            }
+        }
+    }
+
+    export interface AfterTap {
+        text: string;
+        /** The button inside the message, under the text. Null for text alone. */
+        button: AfterTap.Button | null;
+        /** The other link buttons, under the first. Left out when there are none. */
+        moreButtons?: AfterTap.MoreButtons.Item[] | undefined;
+    }
+
+    export namespace AfterTap {
         export interface Button {
             title: string;
             /** Where it opens: the Rizamo link, or the address while clicks are not counted. Null for the follow gate's button, whose tap sends its title as their reply. */
