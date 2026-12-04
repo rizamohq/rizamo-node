@@ -19,9 +19,11 @@ export namespace TargetOptions {
     export interface Instagram {
         /** Reels: also show in the profile grid. Default true. */
         shareToFeed?: boolean | undefined;
-        /** Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out. Not with `coverOffsetMs`. */
+        /** Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out, so never a link to Rizamo's media, which expires: use `coverMediaId`. Not with `coverMediaId` or `coverOffsetMs`. */
         coverUrl?: string | undefined;
-        /** Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverUrl`. */
+        /** Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover. Not with `coverUrl` or `coverOffsetMs`. */
+        coverMediaId?: string | undefined;
+        /** Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverMediaId` or `coverUrl`. */
         coverOffsetMs?: number | undefined;
         /** Feed posts, carousels and reels: up to 3 usernames invited as collaborators. Not sent on stories. */
         collaborators?: string[] | undefined;
@@ -91,6 +93,8 @@ export namespace TargetOptions {
         locationId?: string | undefined;
         /** Reels: labels the reel as made or edited with AI. Facebook's API takes the label on reels only. */
         isAiGenerated?: boolean | undefined;
+        /** Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover, set once the video is live. If Facebook refuses it, the post stays live with Facebook's own cover and its target's `error` says so. */
+        thumbnailMediaId?: string | undefined;
     }
 
     export namespace Facebook {

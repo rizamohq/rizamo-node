@@ -809,8 +809,8 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  tapable@2.3.4:
-    resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
+  tapable@2.3.5:
+    resolution: {integrity: sha512-d3v8XoKcB6f2Ez2phHYI8ywkzkSoApnmrgnEkd9JWSZAaWpUI9xWYJFpe1Qorw+iUCnPGAXSZzCQXxmsMib8IA==}
     engines: {node: '>=6'}
 
   terser@5.51.4:
@@ -1389,7 +1389,7 @@ snapshots:
   enhanced-resolve@5.27.2:
     dependencies:
       graceful-fs: 4.2.12
-      tapable: 2.3.4
+      tapable: 2.3.5
 
   es-module-lexer@2.3.2: {}
 
@@ -1631,7 +1631,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tapable@2.3.4: {}
+  tapable@2.3.5: {}
 
   terser@5.51.4:
     dependencies:
@@ -1742,7 +1742,7 @@ snapshots:
       mime-db: 1.54.0
       minimizer-webpack-plugin: 5.14.1(webpack@5.113.0)
       schema-utils: 4.8.6(webpack@5.113.0)
-      tapable: 2.3.4
+      tapable: 2.3.5
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     transitivePeerDependencies:

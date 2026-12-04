@@ -20,6 +20,8 @@ export interface CommentAutomation {
     nextPost: boolean;
     /** Answers people who mention the Instagram account in a story, once a day each, instead of comments. */
     storyMentions: boolean;
+    /** Answers direct messages with one of the keywords alone, never comments. */
+    messagesOnly: boolean;
     /** Also answers people who send the account a direct message with one of the keywords, once each. */
     directMessages: boolean;
     /** False while its post is not live on the account yet: its Rizamo post, or the next one (`nextPost`). Direct messages are answered all the same. */
@@ -42,6 +44,8 @@ export interface CommentAutomation {
     followGate: CommentAutomation.FollowGate | null;
     /** The first message has only a button; the message goes out once they tap it or write back. Null: the message goes at once. */
     tapFirst: CommentAutomation.TapFirst | null;
+    /** Sent once to people who did not open the link. Null: none. */
+    linkReminder: CommentAutomation.LinkReminder | null;
     /** One message per person for this automation, however many times they comment. On by default. */
     oncePerPerson: boolean;
     stats: CommentAutomation.Stats;
@@ -66,7 +70,7 @@ export namespace CommentAutomation {
     export type Match = (typeof Match)[keyof typeof Match];
 
     export interface Message {
-        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
+        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (47 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
         text: string;
         /** Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`. */
         moreTexts?: string[] | undefined;
@@ -136,6 +140,13 @@ export namespace CommentAutomation {
         text: string;
         /** The button under it, up to 20 characters: tapping it sends its title as their reply, and any reply gets the message. Left out: Send it to me on a new automation, the title it had on an update. */
         button?: string | undefined;
+    }
+
+    export interface LinkReminder {
+        /** The reminder, above the message's first button again, such as "Did you get the guide?". Up to 640 characters, with `{{username}}` as the person's name. */
+        text: string;
+        /** How long after the message it goes: 3 hours when left out. */
+        hours?: number | undefined;
     }
 
     export interface Stats {

@@ -23,6 +23,7 @@ describe("CommentAutomationsClient", () => {
                     postId: null,
                     nextPost: false,
                     storyMentions: false,
+                    messagesOnly: false,
                     directMessages: true,
                     armed: true,
                     keywords: ["menu", "guide"],
@@ -46,6 +47,7 @@ describe("CommentAutomationsClient", () => {
                     markDone: true,
                     followGate: null,
                     tapFirst: null,
+                    linkReminder: null,
                     oncePerPerson: true,
                     stats: {
                         triggered: 58,
@@ -243,6 +245,7 @@ describe("CommentAutomationsClient", () => {
             postId: null,
             nextPost: false,
             storyMentions: false,
+            messagesOnly: false,
             directMessages: true,
             armed: true,
             keywords: ["menu", "guide"],
@@ -274,6 +277,7 @@ describe("CommentAutomationsClient", () => {
             markDone: true,
             followGate: null,
             tapFirst: null,
+            linkReminder: null,
             oncePerPerson: true,
             stats: {
                 triggered: 58,
@@ -705,6 +709,7 @@ describe("CommentAutomationsClient", () => {
             postId: null,
             nextPost: false,
             storyMentions: false,
+            messagesOnly: false,
             directMessages: true,
             armed: true,
             keywords: ["menu", "guide"],
@@ -736,6 +741,7 @@ describe("CommentAutomationsClient", () => {
             markDone: true,
             followGate: null,
             tapFirst: null,
+            linkReminder: null,
             oncePerPerson: true,
             stats: {
                 triggered: 58,

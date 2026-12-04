@@ -36,6 +36,8 @@ export interface CreateCommentAutomationsRequest {
     followGate?: CreateCommentAutomationsRequest.FollowGate | null;
     /** Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once. Off when left out. */
     tapFirst?: CreateCommentAutomationsRequest.TapFirst | null;
+    /** Remind people who did not open the link: one more message, once, some hours after. Only to people who wrote to the account or tapped, since networks take one message until then: it needs `tapFirst`, `followGate`, `directMessages` or `storyMentions`. Rizamo notes whether each person opened the link, and nothing else about them. Off when left out. */
+    linkReminder?: CreateCommentAutomationsRequest.LinkReminder | null;
     /** One message per person, however many times they comment. On when left out. */
     oncePerPerson?: boolean;
     /** Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out. */
@@ -54,6 +56,8 @@ export interface CreateCommentAutomationsRequest {
     nextPost?: boolean;
     /** Or stories that mention the account, instead of comments (Instagram only): each person gets the message, once a day at most. Not with a post, `keywords`, `exclude`, `publicReplies`, `directMessages` or `answerRecent`. Instagram tells about public accounts' stories, and private ones' the account follows. It cannot change. */
     storyMentions?: boolean;
+    /** Or direct messages with one of the keywords, instead of comments: each person gets the message once, in the conversation. Not with a post, `storyMentions`, `publicReplies`, `tapFirst` or `answerRecent`. It cannot change. */
+    messagesOnly?: boolean;
     /** Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost. */
     answerRecent?: boolean;
 }
@@ -71,7 +75,7 @@ export namespace CreateCommentAutomationsRequest {
      * The private reply: its text, and up to 3 links behind buttons.
      */
     export interface Message {
-        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
+        /** With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (47 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30. */
         text: string;
         /** Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`. */
         moreTexts?: string[] | undefined;
@@ -110,6 +114,13 @@ export namespace CreateCommentAutomationsRequest {
         text: string;
         /** The button under it, up to 20 characters: tapping it sends its title as their reply, and any reply gets the message. Left out: Send it to me on a new automation, the title it had on an update. */
         button?: string | undefined;
+    }
+
+    export interface LinkReminder {
+        /** The reminder, above the message's first button again, such as "Did you get the guide?". Up to 640 characters, with `{{username}}` as the person's name. */
+        text: string;
+        /** How long after the message it goes: 3 hours when left out. */
+        hours?: number | undefined;
     }
 
     /**
