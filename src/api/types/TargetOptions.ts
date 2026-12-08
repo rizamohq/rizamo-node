@@ -372,9 +372,20 @@ export namespace TargetOptions {
     }
 
     export interface Pinterest {
+        /** Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one. */
         boardId?: string | undefined;
+        /** A section of the board to put the Pin in, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards/{boardId}/sections lists a board's sections. Left out: the board itself. */
+        boardSectionId?: string | undefined;
+        /** The Pin's title, up to 100 characters. Left out: none (Pinterest shows the description). */
         title?: string | undefined;
+        /** Where the Pin leads when someone opens it, such as the page of the product or the recipe. */
         link?: string | undefined;
+        /** Videos: an image (`med_`) shown before the video plays. Left out: the video's first frame. */
+        coverMediaId?: string | undefined;
+        /** Labels the Pin as made or changed with AI (Pinterest's `AI_MODIFIED` disclosure). */
+        isAiGenerated?: boolean | undefined;
+        /** The Pin shows a person made or changed with AI (Pinterest's `SYNTHETIC_PERFORMER` disclosure), a declaration of its own beside isAiGenerated's. */
+        aiPerson?: boolean | undefined;
     }
 
     export interface Bluesky {

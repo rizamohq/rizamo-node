@@ -44,6 +44,7 @@ export namespace Account {
         Linkedin: "linkedin",
         Google: "google",
         Bluesky: "bluesky",
+        Pinterest: "pinterest",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
 }
