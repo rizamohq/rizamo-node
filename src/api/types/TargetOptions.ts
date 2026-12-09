@@ -13,6 +13,7 @@ export interface TargetOptions {
     google?: TargetOptions.Google | undefined;
     pinterest?: TargetOptions.Pinterest | undefined;
     bluesky?: TargetOptions.Bluesky | undefined;
+    telegram?: TargetOptions.Telegram | undefined;
 }
 
 export namespace TargetOptions {
@@ -391,5 +392,26 @@ export namespace TargetOptions {
     export interface Bluesky {
         /** Posts without files: the preview card of the first link in the text. Left out, the post has it; false leaves it out, in every post of a thread. */
         linkCard?: boolean | undefined;
+    }
+
+    export interface Telegram {
+        /** html: the text is Telegram's HTML (<b>, <i>, <u>, <s>, <a href>, <code>, <pre>, <blockquote>, <tg-spoiler>), which Telegram checks when it goes out. Left out: plain text, Telegram finding links, mentions and hashtags itself. */
+        format?: Telegram.Format | undefined;
+        /** Sends the message without a sound: subscribers get a notification that makes none. */
+        silent?: boolean | undefined;
+        /** Messages without files: the preview of the first link in the text. Left out, the message has it; false leaves it out. */
+        linkPreview?: boolean | undefined;
+        /** Groups with topics: the topic the message goes to, by Telegram's id (its message thread id). Left out: the group's General topic. */
+        topicId?: number | undefined;
+        /** Stops people from forwarding or saving the message. */
+        protectContent?: boolean | undefined;
+    }
+
+    export namespace Telegram {
+        /** html: the text is Telegram's HTML (<b>, <i>, <u>, <s>, <a href>, <code>, <pre>, <blockquote>, <tg-spoiler>), which Telegram checks when it goes out. Left out: plain text, Telegram finding links, mentions and hashtags itself. */
+        export const Format = {
+            Html: "html",
+        } as const;
+        export type Format = (typeof Format)[keyof typeof Format];
     }
 }

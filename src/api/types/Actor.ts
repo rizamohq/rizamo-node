@@ -24,6 +24,7 @@ export namespace Actor {
             Gemini: "gemini",
             Perplexity: "perplexity",
             Openclaw: "openclaw",
+            Muse: "muse",
             N8N: "n8n",
             Make: "make",
             Zapier: "zapier",

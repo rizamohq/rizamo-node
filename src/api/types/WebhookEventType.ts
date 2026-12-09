@@ -25,5 +25,6 @@ export const WebhookEventType = {
     AccountDisconnected: "account.disconnected",
     AccountUpdated: "account.updated",
     AccountRemoved: "account.removed",
+    BalanceLow: "balance.low",
 } as const;
 export type WebhookEventType = (typeof WebhookEventType)[keyof typeof WebhookEventType];

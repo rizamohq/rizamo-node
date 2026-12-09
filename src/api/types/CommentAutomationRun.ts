@@ -15,7 +15,7 @@ export interface CommentAutomationRun {
     comment: string;
     commenter: CommentAutomationRun.Commenter;
     commentedAt: string;
-    /** pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
+    /** pending: going out within seconds, more slowly when many come at once. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
     status: CommentAutomationRun.Status;
     /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
     reason: CommentAutomationRun.Reason | null;
@@ -46,7 +46,7 @@ export namespace CommentAutomationRun {
         handle: string;
     }
 
-    /** pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
+    /** pending: going out within seconds, more slowly when many come at once. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
     export const Status = {
         Pending: "pending",
         Waiting: "waiting",

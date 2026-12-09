@@ -11,7 +11,7 @@ import type * as Rizamo from "../../../../index.js";
 export interface RunsCommentAutomationsRequest {
     /** The comment automation's id (`cauto_`). */
     id: string;
-    /** pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
+    /** pending: going out within seconds, more slowly when many come at once. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why. */
     status?: Rizamo.RunsCommentAutomationsRequestStatus;
     /** `nextCursor` from the page before. */
     cursor?: string;

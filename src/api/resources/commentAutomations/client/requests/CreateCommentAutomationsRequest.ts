@@ -40,7 +40,7 @@ export interface CreateCommentAutomationsRequest {
     linkReminder?: CreateCommentAutomationsRequest.LinkReminder | null;
     /** One message per person, however many times they comment. On when left out. */
     oncePerPerson?: boolean;
-    /** Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out. */
+    /** Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within seconds. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out. */
     directMessages?: boolean;
     /** UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them. Left out on a new automation: on, with every default. */
     utm?: CreateCommentAutomationsRequest.Utm | null;

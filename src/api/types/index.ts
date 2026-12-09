@@ -10,6 +10,8 @@ export * from "./AnalyticsOverview.js";
 export * from "./Audience.js";
 export * from "./AudienceBreakdowns.js";
 export * from "./AudienceShare.js";
+export * from "./Balance.js";
+export * from "./BalanceLine.js";
 export * from "./Billing.js";
 export * from "./Capability.js";
 export * from "./ChainPart.js";
