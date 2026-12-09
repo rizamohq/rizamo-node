@@ -11,5 +11,6 @@ export const LinkConnectRequestNetwork = {
     Bluesky: "bluesky",
     Pinterest: "pinterest",
     Telegram: "telegram",
+    X: "x",
 } as const;
 export type LinkConnectRequestNetwork = (typeof LinkConnectRequestNetwork)[keyof typeof LinkConnectRequestNetwork];

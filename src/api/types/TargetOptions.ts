@@ -14,6 +14,7 @@ export interface TargetOptions {
     pinterest?: TargetOptions.Pinterest | undefined;
     bluesky?: TargetOptions.Bluesky | undefined;
     telegram?: TargetOptions.Telegram | undefined;
+    x?: TargetOptions.X | undefined;
 }
 
 export namespace TargetOptions {
@@ -413,5 +414,38 @@ export namespace TargetOptions {
             Html: "html",
         } as const;
         export type Format = (typeof Format)[keyof typeof Format];
+    }
+
+    export interface X {
+        /** Who may reply: everyone (X's default), following (accounts it follows), mentioned (accounts the post mentions), subscribers or verified. Set by the first post for its whole thread. */
+        whoCanReply?: X.WhoCanReply | undefined;
+        /** Posts without files: a poll under the text. Nothing of it changes once it is live. */
+        poll?: X.Poll | undefined;
+        /** Labels the post as made with AI, on every post of its thread. */
+        madeWithAi?: boolean | undefined;
+        /** Labels the post as a paid partnership. */
+        paidPartnership?: boolean | undefined;
+    }
+
+    export namespace X {
+        /** Who may reply: everyone (X's default), following (accounts it follows), mentioned (accounts the post mentions), subscribers or verified. Set by the first post for its whole thread. */
+        export const WhoCanReply = {
+            Everyone: "everyone",
+            Following: "following",
+            Mentioned: "mentioned",
+            Subscribers: "subscribers",
+            Verified: "verified",
+        } as const;
+        export type WhoCanReply = (typeof WhoCanReply)[keyof typeof WhoCanReply];
+
+        /**
+         * Posts without files: a poll under the text. Nothing of it changes once it is live.
+         */
+        export interface Poll {
+            /** 2 to 4 answers, each up to 25 characters. */
+            options: string[];
+            /** How long it stays open, in minutes: 5 to 10,080 (7 days). */
+            minutes: number;
+        }
     }
 }

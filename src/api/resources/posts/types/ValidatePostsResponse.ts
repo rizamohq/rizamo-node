@@ -39,6 +39,17 @@ export namespace ValidatePostsResponse {
             network: Rizamo.Network;
             format: Rizamo.PostFormat;
             changes: Rizamo.MediaChange[];
+            /** What the network charges for this target, where it charges per post (X). Null on every other network. */
+            cost: Item.Cost | null;
+        }
+
+        export namespace Item {
+            export interface Cost {
+                /** In US dollars. */
+                usd: number;
+                /** The price in words, such as "$0.20: this post has a link". Rizamo never moves a link or changes the text. */
+                message: string;
+            }
         }
     }
 }

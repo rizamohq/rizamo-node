@@ -11,5 +11,6 @@ export const Capability = {
     Analytics: "analytics",
     StoryInsights: "story_insights",
     Music: "music",
+    LongPosts: "long_posts",
 } as const;
 export type Capability = (typeof Capability)[keyof typeof Capability];
