@@ -69,8 +69,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "rizamo",
-            "X-Fern-SDK-Version": "1.14.0",
-            "User-Agent": "rizamo/1.14.0",
+            "X-Fern-SDK-Version": "1.15.0",
+            "User-Agent": "rizamo/1.15.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },
