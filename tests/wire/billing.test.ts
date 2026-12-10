@@ -106,6 +106,7 @@ describe("BillingClient", () => {
                     action: null,
                     postId: null,
                     accountId: null,
+                    reference: "reference",
                 },
             ],
             nextCursor: null,

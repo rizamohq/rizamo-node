@@ -126,11 +126,11 @@ export namespace TargetOptions {
     }
 
     export interface Tiktok {
-        /** Required. Turns comments off. Ask the person; true when the account's creator info says comments are off. */
+        /** Required. Turns comments off: the creator's choice, with no default; true when the account's creator info says comments are off. */
         disableComments?: boolean | undefined;
-        /** Required for videos. Turns Duet off. Ask the person; true when the account's creator info says Duet is off. */
+        /** Required for videos. Turns Duet off: the creator's choice, with no default; true when the account's creator info says Duet is off. */
         disableDuet?: boolean | undefined;
-        /** Required for videos. Turns Stitch off. Ask the person; true when the account's creator info says Stitch is off. */
+        /** Required for videos. Turns Stitch off: the creator's choice, with no default; true when the account's creator info says Stitch is off. */
         disableStitch?: boolean | undefined;
         /** Required. The post promotes the person's own business: TikTok labels it "Promotional content". */
         isYourBrand?: boolean | undefined;
@@ -154,7 +154,7 @@ export namespace TargetOptions {
         coverIndex?: number | undefined;
         /** Send it to the creator's TikTok inbox as a draft instead of publishing. The person finishes it in the TikTok app, where TikTok asks for every other choice; the target is published once it reaches the inbox, with no link. */
         draft?: boolean | undefined;
-        /** Required to publish: the person saw the post, the account's name and these choices, and agreed to TikTok's Music Usage Confirmation (and its Branded Content Policy for branded content). Never set it without asking. */
+        /** Required to publish: true states that the person saw the post, the account's name and these choices, and agreed to TikTok's Music Usage Confirmation (and its Branded Content Policy for branded content). */
         consent?: boolean | undefined;
     }
 
@@ -293,7 +293,7 @@ export namespace TargetOptions {
         title?: string | undefined;
         /** Who can watch it: public (YouTube's default when left out), unlisted or private. With `publishAt`, private. */
         privacy?: Youtube.Privacy | undefined;
-        /** Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: ask the person. Made for kids turns off comments and personalized ads on YouTube. */
+        /** Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: the person's own declaration. Made for kids turns off comments and personalized ads on YouTube. */
         madeForKids?: boolean | undefined;
         /** Keywords, at most 500 characters in all as YouTube counts them (a comma between tags, quotes around a tag with a space). */
         tags?: string[] | undefined;
@@ -303,7 +303,7 @@ export namespace TargetOptions {
         publishAt?: string | undefined;
         /** Discloses realistic altered or synthetic content (YouTube's `containsSyntheticMedia`). */
         isAiGenerated?: boolean | undefined;
-        /** Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration: ask them rather than guess. */
+        /** Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration. */
         paidProductPlacement?: boolean | undefined;
         /** An image to use as the thumbnail (JPEG or PNG, up to 2 MB), set once the video is live. YouTube takes custom thumbnails only from channels it has verified. */
         thumbnailMediaId?: string | undefined;
@@ -374,7 +374,7 @@ export namespace TargetOptions {
     }
 
     export interface Pinterest {
-        /** Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one. */
+        /** Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards, for the person to choose. */
         boardId?: string | undefined;
         /** A section of the board to put the Pin in, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards/{boardId}/sections lists a board's sections. Left out: the board itself. */
         boardSectionId?: string | undefined;

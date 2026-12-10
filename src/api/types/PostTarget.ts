@@ -19,12 +19,12 @@ export interface PostTarget {
     changes: Rizamo.MediaChange[];
     /** When this target goes out. Today it is always the post's `scheduledAt`; a time per target may come later (ADR 0027), so read a target's time here. */
     scheduledAt: string | null;
-    /** pending: waiting for its time. publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */
+    /** pending: waiting for its time, or with `waiting`, for the team's balance (X). publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */
     status: PostTarget.Status;
     url: string | null;
     /** Why it failed or is unknown. On a published target, what to know about it: how late it went out after waiting at a posting limit, a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without. Null otherwise. */
     error: string | null;
-    /** While publishing, why it is held back: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it. Rizamo looks for room every hour, for up to 24 hours, then fails it. Null otherwise. */
+    /** Why it is held back. While publishing: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it; Rizamo looks for room every hour, for up to 24 hours, then fails it. While pending (X): the team's balance does not cover all its calls, or this month's X spending reached the cap; it goes out on its own once the balance covers it (a top-up, or the next month), and a thread goes on from the part it reached. Null otherwise. */
     waiting: string | null;
     /** After the post is deleted: removed from the network, not_supported (still live there, analytics keep flowing), failed (the network refused or did not answer: `error` says why, and deleting the post again tries again) or kept (still live there: the post moved to Deleted because its account was removed from Rizamo, which never deletes anything on the network). Null otherwise. */
     removal: PostTarget.Removal | null;
@@ -48,7 +48,7 @@ export namespace PostTarget {
         Offer: "offer",
     } as const;
     export type Format = (typeof Format)[keyof typeof Format];
-    /** pending: waiting for its time. publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */
+    /** pending: waiting for its time, or with `waiting`, for the team's balance (X). publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */
     export const Status = {
         Pending: "pending",
         Publishing: "publishing",

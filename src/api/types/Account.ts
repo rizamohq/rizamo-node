@@ -26,6 +26,8 @@ export interface Account {
     formats: Rizamo.PostFormat[];
     /** True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network. */
     messagesOff: boolean;
+    /** An X account's settings, which `Change an X account's settings` changes. Null on other networks. */
+    x: Account.X | null;
 }
 
 export namespace Account {
@@ -51,4 +53,9 @@ export namespace Account {
         X: "x",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
+
+    export interface X {
+        /** Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why. */
+        reads: boolean;
+    }
 }

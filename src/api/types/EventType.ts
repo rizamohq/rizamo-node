@@ -13,6 +13,7 @@ export const EventType = {
     PostTargetFailed: "post.target.failed",
     PostTargetUpdated: "post.target.updated",
     PostTargetDeleted: "post.target.deleted",
+    PostTargetWaiting: "post.target.waiting",
     CommentReceived: "comment.received",
     MessageReceived: "message.received",
     MessageSent: "message.sent",
