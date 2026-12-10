@@ -36,6 +36,7 @@ describe("AccountsClient", () => {
                         "music",
                     ],
                     formats: ["feed", "carousel", "reel", "story"],
+                    messagesOff: false,
                 },
                 {
                     id: "acc_01m42vcqc0e15apwrdjth3v2q5",
@@ -61,6 +62,7 @@ describe("AccountsClient", () => {
                         "analytics",
                     ],
                     formats: ["feed", "reel", "story"],
+                    messagesOff: false,
                 },
                 {
                     id: "acc_01m43kdrr0ebxa6wpz9f3zmaqa",
@@ -78,6 +80,7 @@ describe("AccountsClient", () => {
                     reconnectBy: "2027-06-04T10:00:00Z",
                     capabilities: ["publish", "comments", "analytics", "music"],
                     formats: ["video", "photo"],
+                    messagesOff: false,
                 },
                 {
                     id: "acc_01m44bet40enpr62nh6w01e67r",
@@ -95,6 +98,7 @@ describe("AccountsClient", () => {
                     reconnectBy: "2027-01-28T10:00:00Z",
                     capabilities: ["publish", "delete_posts", "comments", "analytics"],
                     formats: ["feed", "carousel"],
+                    messagesOff: false,
                 },
             ],
             nextCursor: null,
@@ -230,6 +234,7 @@ describe("AccountsClient", () => {
                 "music",
             ],
             formats: ["feed", "carousel", "reel", "story"],
+            messagesOff: false,
         };
 
         server
@@ -558,6 +563,7 @@ describe("AccountsClient", () => {
                 "music",
             ],
             formats: ["feed", "carousel", "reel", "story"],
+            messagesOff: false,
         };
 
         server

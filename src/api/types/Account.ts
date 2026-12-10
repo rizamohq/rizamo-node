@@ -24,6 +24,8 @@ export interface Account {
     capabilities: Rizamo.Capability[];
     /** The formats this account can publish. */
     formats: Rizamo.PostFormat[];
+    /** True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network. */
+    messagesOff: boolean;
 }
 
 export namespace Account {
