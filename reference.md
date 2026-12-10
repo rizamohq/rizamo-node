@@ -1076,7 +1076,7 @@ await client.accounts.searchPlaces({
 <dl>
 <dd>
 
-Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+Turns an X account's reads or replies on or off (`x.reads` and `x.replies` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, and replies (422 `capability_missing`) for an account whose login did not allow managing replies, which a new login fixes.
 </dd>
 </dl>
 </dd>

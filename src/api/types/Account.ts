@@ -57,5 +57,7 @@ export namespace Account {
     export interface X {
         /** Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why. */
         reads: boolean;
+        /** Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a post ($0.015, $0.20 with a link); hiding one is not billed. Mentions elsewhere on X are not read. */
+        replies: boolean;
     }
 }
