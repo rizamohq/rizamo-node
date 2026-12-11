@@ -9,7 +9,7 @@ export interface BalanceLine {
     amount: number;
     /** Whose call a charge paid for. */
     network: BalanceLine.Network | null;
-    /** What a charge, or the release that gave it back, paid for: X's kind of call, `post`, `post_with_link` (a post, thread part or first comment whose text has a link), `alt_text`, `delete`, `post_read` (posts read: to find one X did not confirm, settled to how many it returned, or an account's posts and their numbers while its reads are on, a post at most once a UTC day), `user_read` (the account read: when connecting, or its followers once a UTC day while its reads are on) or `reply_received` (a reply to the account's posts X sent while its replies are on, once; when the same X account is in several teams, they share X's price). A reply sent from the inbox is a `post` or `post_with_link`. */
+    /** What a charge, or the release that gave it back, paid for: X's kind of call, `post`, `post_with_link` (a post whose text has a web address), `reply` (a thread part after the first, a first comment or an answer sent from the inbox, the same with a link or not), `alt_text`, `delete`, `post_read` (posts read: to find one X did not confirm, settled to how many it returned, or an account's posts and their numbers while its reads are on, a post at most once a UTC day), `user_read` (its followers once a UTC day while its reads are on) or `reply_received` (a reply to the account's posts X sent while its replies are on, once; when the same X account is in several teams, they share X's price). */
     action: string | null;
     /** The post a charge was for: its publishing or its deleting. Null for connecting, reads and the inbox. */
     postId: string | null;
