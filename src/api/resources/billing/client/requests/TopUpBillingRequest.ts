@@ -7,6 +7,6 @@
  *     }
  */
 export interface TopUpBillingRequest {
-    /** Whole US dollars, before tax: $10 to $500. */
+    /** Whole US dollars, before tax: $5 to $500. */
     amount: number;
 }

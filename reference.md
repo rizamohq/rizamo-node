@@ -4573,7 +4573,7 @@ await client.billing.get();
 <dl>
 <dd>
 
-A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $10 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $5 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>
@@ -4638,7 +4638,7 @@ await client.billing.topUp({
 <dl>
 <dd>
 
-Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>
@@ -4653,13 +4653,17 @@ Every change to the team's balance, newest first: top-ups, X's calls at X's pric
 <dd>
 
 ```typescript
-const pageableResponse = await client.billing.lines();
+const pageableResponse = await client.billing.lines({
+    accountId: "acc_01m87g3y40f2kq8vd5x6tn1hzr"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.billing.lines();
+let page = await client.billing.lines({
+    accountId: "acc_01m87g3y40f2kq8vd5x6tn1hzr"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -4682,6 +4686,146 @@ const response = page.response;
 <dd>
 
 **request:** `Rizamo.LinesBillingRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">usage</a>({ ...params }) -> Rizamo.BalanceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.usage({
+    month: "2026-11"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.UsageBillingRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">days</a>({ ...params }) -> core.Page&lt;Rizamo.BalanceDay, Rizamo.DaysBillingResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to, and every other line (a top-up, a charge given back, a refund, a dispute) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.billing.days();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.billing.days();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.DaysBillingRequest` 
     
 </dd>
 </dl>

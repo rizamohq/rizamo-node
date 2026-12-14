@@ -103,7 +103,7 @@ export class BillingClient {
     }
 
     /**
-     * A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $10 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     * A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $5 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
      *
      * @param {Rizamo.TopUpBillingRequest} request
      * @param {BillingClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
@@ -211,7 +211,7 @@ export class BillingClient {
     }
 
     /**
-     * Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     * Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
      *
      * @param {Rizamo.LinesBillingRequest} request
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -227,7 +227,9 @@ export class BillingClient {
      * @throws {@link errors.RizamoTimeoutError}
      *
      * @example
-     *     await client.billing.lines()
+     *     await client.billing.lines({
+     *         accountId: "acc_01m87g3y40f2kq8vd5x6tn1hzr"
+     *     })
      */
     public async lines(
         request: Rizamo.LinesBillingRequest = {},
@@ -235,10 +237,15 @@ export class BillingClient {
     ): Promise<core.Page<Rizamo.BalanceLine, Rizamo.LinesBillingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: Rizamo.LinesBillingRequest): Promise<core.WithRawResponse<Rizamo.LinesBillingResponse>> => {
-                const { limit, cursor } = request;
+                const { limit, cursor, accountId, action, kind, from: from_, to } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
+                    accountId,
+                    action: action != null ? action : undefined,
+                    kind: kind != null ? kind : undefined,
+                    from: from_ != null ? from_ : undefined,
+                    to: to != null ? to : undefined,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -319,6 +326,226 @@ export class BillingClient {
         );
         const dataWithRawResponse = await list(request).withRawResponse();
         return new core.Page<Rizamo.BalanceLine, Rizamo.LinesBillingResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.items ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+        });
+    }
+
+    /**
+     * Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     *
+     * @param {Rizamo.UsageBillingRequest} request
+     * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.billing.usage({
+     *         month: "2026-11"
+     *     })
+     */
+    public usage(
+        request: Rizamo.UsageBillingRequest = {},
+        requestOptions?: BillingClient.RequestOptions,
+    ): core.HttpResponsePromise<Rizamo.BalanceUsage> {
+        return core.HttpResponsePromise.fromPromise(this.__usage(request, requestOptions));
+    }
+
+    private async __usage(
+        request: Rizamo.UsageBillingRequest = {},
+        requestOptions?: BillingClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.BalanceUsage>> {
+        const { month, from: from_, to } = request;
+        const _queryParams: Record<string, unknown> = {
+            month,
+            from: from_ != null ? from_ : undefined,
+            to: to != null ? to : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                "billing/usage",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.BalanceUsage, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/billing/usage");
+    }
+
+    /**
+     * The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to, and every other line (a top-up, a charge given back, a refund, a dispute) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     *
+     * @param {Rizamo.DaysBillingRequest} request
+     * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.billing.days()
+     */
+    public async days(
+        request: Rizamo.DaysBillingRequest = {},
+        requestOptions?: BillingClient.RequestOptions,
+    ): Promise<core.Page<Rizamo.BalanceDay, Rizamo.DaysBillingResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (request: Rizamo.DaysBillingRequest): Promise<core.WithRawResponse<Rizamo.DaysBillingResponse>> => {
+                const { limit, cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.RizamoEnvironment.Production,
+                        "billing/days",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as Rizamo.DaysBillingResponse, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Rizamo.BadRequestError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 401:
+                            throw new Rizamo.UnauthorizedError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 403:
+                            throw new Rizamo.ForbiddenError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 409:
+                            throw new Rizamo.ConflictError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 429:
+                            throw new Rizamo.TooManyRequestsError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 500:
+                            throw new Rizamo.InternalServerError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 503:
+                            throw new Rizamo.ServiceUnavailableError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.RizamoError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/billing/days");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Rizamo.BalanceDay, Rizamo.DaysBillingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
