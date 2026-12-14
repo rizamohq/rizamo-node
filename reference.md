@@ -2231,6 +2231,71 @@ await client.posts.unshare({
 </dl>
 </details>
 
+<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">refreshMetrics</a>({ ...params }) -> Rizamo.MetricsRefresh</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.005 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.posts.refreshMetrics({
+    id: "post_01m47bjzm0edmtk7w6gp7br39v"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.RefreshMetricsPostsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PostsClient.IdempotentRequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Network posts
 <details><summary><code>client.networkPosts.<a href="/src/api/resources/networkPosts/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Rizamo.NetworkPost, Rizamo.ListNetworkPostsResponse&gt;</code></summary>
 <dl>
@@ -3353,7 +3418,7 @@ await client.inbox.update({
 <dl>
 <dd>
 
-Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 </dd>
 </dl>
 </dd>
@@ -3618,7 +3683,7 @@ await client.inbox.hideComment({
 <dl>
 <dd>
 
-Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>

@@ -10,8 +10,10 @@ export interface Balance {
     monthlyCap: number;
     /** Below this, the team's owners get an email and its webhooks `balance.low`. In US dollars, to the micro-dollar: X's prices are below a cent. */
     low: number;
-    /** ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first. */
+    /** ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first. `waiting` counts the ones held now. */
     state: Balance.State;
+    /** X posts held for the balance now: targets still `pending` with `waiting`, of posts that are scheduled and not deleted, one for each X account a post goes to. They go out on their own, the oldest first, within a minute of the balance covering them (a top-up, the next month or a higher cap). 0 when none waits. Never counts the X calls that pause on their own (reads, replies received). */
+    waiting: number;
     /** What the balance pays for: the networks whose every call costs Rizamo money. */
     pays: Balance.Pays.Item[];
     /** How the balance is priced now, in one line for a person. */
@@ -25,7 +27,7 @@ export namespace Balance {
         Usd: "usd",
     } as const;
     export type Currency = (typeof Currency)[keyof typeof Currency];
-    /** ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first. */
+    /** ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first. `waiting` counts the ones held now. */
     export const State = {
         Ok: "ok",
         Low: "low",

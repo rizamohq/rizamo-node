@@ -3,6 +3,7 @@ export type { DeletePostsRequest } from "./DeletePostsRequest.js";
 export type { GetPostsRequest } from "./GetPostsRequest.js";
 export type { ListPostsRequest } from "./ListPostsRequest.js";
 export type { PublishPostsRequest } from "./PublishPostsRequest.js";
+export type { RefreshMetricsPostsRequest } from "./RefreshMetricsPostsRequest.js";
 export type { RestorePostsRequest } from "./RestorePostsRequest.js";
 export type { SharePostsRequest } from "./SharePostsRequest.js";
 export type { UnsharePostsRequest } from "./UnsharePostsRequest.js";

@@ -36,6 +36,7 @@ export * from "./LinkStats.js";
 export * from "./Media.js";
 export * from "./MediaChange.js";
 export * from "./Message.js";
+export * from "./MetricsRefresh.js";
 export * from "./MusicTrack.js";
 export * from "./Network.js";
 export * from "./NetworkPost.js";
