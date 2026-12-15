@@ -34,6 +34,8 @@ describe("InboxClient", () => {
                     assignee: null,
                     sentiment: "neutral",
                     replyWindowEndsAt: null,
+                    mention: null,
+                    privateReply: null,
                 },
             ],
             nextCursor: null,
@@ -315,6 +317,8 @@ describe("InboxClient", () => {
                 assignee: null,
                 sentiment: "neutral",
                 replyWindowEndsAt: null,
+                mention: null,
+                privateReply: null,
             },
             messages: [
                 {
@@ -331,6 +335,7 @@ describe("InboxClient", () => {
                     hidden: false,
                     liked: null,
                     first: true,
+                    privateReplyTo: null,
                 },
             ],
             nextCursor: null,
@@ -476,6 +481,8 @@ describe("InboxClient", () => {
             assignee: null,
             sentiment: "neutral",
             replyWindowEndsAt: null,
+            mention: null,
+            privateReply: null,
         };
 
         server
@@ -995,6 +1002,7 @@ describe("InboxClient", () => {
             hidden: true,
             liked: null,
             first: true,
+            privateReplyTo: null,
         };
 
         server

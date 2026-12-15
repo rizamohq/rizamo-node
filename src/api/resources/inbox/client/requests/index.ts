@@ -5,5 +5,6 @@ export type { LikeCommentInboxRequest } from "./LikeCommentInboxRequest.js";
 export type { ListInboxRequest } from "./ListInboxRequest.js";
 export type { MarkPostDoneInboxRequest } from "./MarkPostDoneInboxRequest.js";
 export type { PostsInboxRequest } from "./PostsInboxRequest.js";
+export type { PrivateReplyInboxRequest } from "./PrivateReplyInboxRequest.js";
 export type { ReplyInboxRequest } from "./ReplyInboxRequest.js";
 export { UpdateInboxRequest } from "./UpdateInboxRequest.js";

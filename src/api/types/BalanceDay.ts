@@ -3,7 +3,7 @@
 export interface BalanceDay {
     /** The UTC day of its lines. */
     day: string;
-    /** top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+    /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
     kind: BalanceDay.Kind;
     /** Whose calls its charges paid for. */
     network: BalanceDay.Network | null;
@@ -13,20 +13,24 @@ export interface BalanceDay {
     accountId: string | null;
     /** The account's handle, a removed account's too. */
     handle: string | null;
-    /** How many lines it adds up: one for a top-up, a charge given back, a refund or a dispute. */
+    /** How many lines it adds up: for X's charges, the calls less those given back (`givenBack`); one for a top-up, a refund or a dispute, and for a charge given back on a later UTC day than it was made. */
     count: number;
-    /** What its lines added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's prices are below a cent. */
+    /** X's calls in the row that X refused and Rizamo gave back the same UTC day: each charge and its `release` are netted out of `count` and `amount`, and a pair alone leaves no row. 0 when none was. */
+    givenBack: number;
+    /** What its lines added (above zero) or took (below zero), charges given back netted out. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     amount: number;
     /** The post its lines paid for, when every one of them paid for the same post. */
     postId: string | null;
-    /** Its one line's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several lines. */
+    /** Its one call's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several calls. */
     networkUrl: string | null;
-    /** Its line, when it has one. The lines of a row of several are listed by `List balance lines` with its `kind`, `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's. */
+    /** Its line, when it has one. The lines of a row of several (its charges and those given back) are listed by `List balance lines` with its `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's. */
     lineId: string | null;
+    /** The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind. */
+    topUp: BalanceDay.TopUp | null;
 }
 
 export namespace BalanceDay {
-    /** top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+    /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
     export const Kind = {
         TopUp: "top_up",
         Charge: "charge",
@@ -41,4 +45,11 @@ export namespace BalanceDay {
         X: "x",
     } as const;
     export type Network = (typeof Network)[keyof typeof Network];
+
+    export interface TopUp {
+        /** The top-up's line. */
+        id: string;
+        /** When it was paid. */
+        at: string;
+    }
 }

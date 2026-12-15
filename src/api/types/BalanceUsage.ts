@@ -8,9 +8,9 @@ export interface BalanceUsage {
     /** The period's end, not included. */
     to: string;
     currency: BalanceUsage.Currency;
-    /** What X's calls cost in the period, less what was given back: what the balance paid. In US dollars, to the micro-dollar: X's prices are below a cent. */
+    /** What X's calls cost in the period, less what was given back: what the balance paid. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     spent: number;
-    /** How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's prices are below a cent. */
+    /** How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     change: number;
     /** The period's lines by kind: its top-ups, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out. */
     byKind: BalanceUsage.ByKind.Item[];
@@ -29,16 +29,16 @@ export namespace BalanceUsage {
 
     export namespace ByKind {
         export interface Item {
-            /** top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+            /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
             kind: Item.Kind;
             /** How many lines. */
             count: number;
-            /** What they added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's prices are below a cent. */
+            /** What they added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's calls cost less than a cent. */
             amount: number;
         }
 
         export namespace Item {
-            /** top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+            /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
             export const Kind = {
                 TopUp: "top_up",
                 Charge: "charge",
@@ -60,7 +60,7 @@ export namespace BalanceUsage {
             accountId: string | null;
             /** Its handle, a removed account's too. */
             handle: string | null;
-            /** What its calls cost, less what was given back. In US dollars, to the micro-dollar: X's prices are below a cent. */
+            /** What its calls cost, less what was given back. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
             spent: number;
             /** Its calls by kind, the most spent first. */
             byAction: Rizamo.BalanceActionSpent[];

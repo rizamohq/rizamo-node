@@ -29,7 +29,7 @@ export class InboxClient {
     }
 
     /**
-     * One thread per first comment, with the replies under it, and one per person for messages. Those with the newest messages first, 200 at a time unless `limit` says fewer: pass `nextCursor` as `cursor` for the next page, with the same filters.
+     * One thread per first comment, with the replies under it, one per person for messages, and one per mention (a caption or comment on another account's post that @mentions the account, with the account's replies). Those with the newest messages first, 200 at a time unless `limit` says fewer: pass `nextCursor` as `cursor` for the next page, with the same filters.
      *
      * @param {Rizamo.ListInboxRequest} request
      * @param {InboxClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -483,7 +483,7 @@ export class InboxClient {
     }
 
     /**
-     * Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+     * Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
      *
      * @param {Rizamo.ReplyInboxRequest} request
      * @param {InboxClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
@@ -593,6 +593,124 @@ export class InboxClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/inbox/threads/{id}/messages");
+    }
+
+    /**
+     * Sends the person who wrote the comment thread's first comment one message from the account, tied to that comment (Meta's private reply), instead of a public reply. Instagram and Facebook only. One per comment, shared with every app that manages the account, comment automations included: a comment that already got one is refused. Within 7 days of the comment. Someone who does not follow the account may find it in their message requests. Refused when the account cannot send messages: without the messages permission, or with Instagram's "Allow access to messages" turned off (`messagesOff`). The answer is the message, in the `dm` thread with the person (its `threadId`), made when there is none; the comment thread's `privateReply` then says when it went.
+     *
+     * @param {Rizamo.PrivateReplyInboxRequest} request
+     * @param {InboxClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.ContentTooLargeError}
+     * @throws {@link Rizamo.UnsupportedMediaTypeError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.inbox.privateReply({
+     *         id: "thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+     *         text: "Hi Marta! Here is the full winter menu, oat milk options included: https://cafelumen.pt/menu"
+     *     })
+     */
+    public privateReply(
+        request: Rizamo.PrivateReplyInboxRequest,
+        requestOptions?: InboxClient.IdempotentRequestOptions,
+    ): core.HttpResponsePromise<Rizamo.Message> {
+        return core.HttpResponsePromise.fromPromise(this.__privateReply(request, requestOptions));
+    }
+
+    private async __privateReply(
+        request: Rizamo.PrivateReplyInboxRequest,
+        requestOptions?: InboxClient.IdempotentRequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.Message>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": requestOptions?.idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `inbox/threads/${core.url.encodePathParam(id, errors.RizamoError)}/private-reply`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.Message, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 413:
+                    throw new Rizamo.ContentTooLargeError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 415:
+                    throw new Rizamo.UnsupportedMediaTypeError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/inbox/threads/{id}/private-reply",
+        );
     }
 
     /**
@@ -709,7 +827,7 @@ export class InboxClient {
     }
 
     /**
-     * Deletes the comment from its network, as the account, with the replies under it, and from the thread: it no longer shows in `Get a thread`. When it is the thread's first comment (`first`), the thread goes too, and leaves every list and count. One already gone from the network counts as deleted, so a delete that failed can be asked again. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach. On Threads, 422 too for the profile's own reply until Meta approves Rizamo's access to deletes.
+     * Deletes the comment from its network, as the account, with the replies under it, and from the thread: it no longer shows in `Get a thread`. When it is the thread's first comment (`first`), the thread goes too, and leaves every list and count. One already gone from the network counts as deleted, so a delete that failed can be asked again. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach. On Threads, 422 too for the profile's own reply until Meta approves Rizamo's access to deletes.
      *
      * @param {Rizamo.DeleteCommentInboxRequest} request
      * @param {InboxClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -823,7 +941,7 @@ export class InboxClient {
     }
 
     /**
-     * Hides the comment on its network, as the account, or shows it again (`hidden: false`), then records it on the message. The account's own comments are never hidden, and on Threads only first-level replies (`first`), which hide the replies under them too. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+     * Hides the comment on its network, as the account, or shows it again (`hidden: false`), then records it on the message. The account's own comments are never hidden, and on Threads only first-level replies (`first`), which hide the replies under them too. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
      *
      * @param {Rizamo.HideCommentInboxRequest} request
      * @param {InboxClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -941,7 +1059,7 @@ export class InboxClient {
     }
 
     /**
-     * Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+     * Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
      *
      * @param {Rizamo.LikeCommentInboxRequest} request
      * @param {InboxClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.

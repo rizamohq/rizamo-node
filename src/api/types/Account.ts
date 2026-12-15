@@ -20,7 +20,7 @@ export interface Account {
     login: Account.Login;
     /** When the network will end access unless someone logs in again (TikTok: a year after the first login; LinkedIn: 60 days after each login; Threads: 90 days after the login, moved on while Rizamo refreshes a public profile's token). */
     reconnectBy: string | null;
-    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. */
+    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login for now). */
     capabilities: Rizamo.Capability[];
     /** The formats this account can publish. */
     formats: Rizamo.PostFormat[];
@@ -55,9 +55,9 @@ export namespace Account {
     export type Login = (typeof Login)[keyof typeof Login];
 
     export interface X {
-        /** Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why. */
+        /** Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance ($0.006 a post read, $0.012 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why. */
         reads: boolean;
-        /** Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.01, with a link or not); hiding one, or showing it again, is billed $0.01. Mentions elsewhere on X are not read. */
+        /** Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. Each reply X sends is billed to the team's balance, $0.006 (the same reply twice in a UTC day once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.012, with a link or not); hiding one, or showing it again, is billed $0.012. Mentions elsewhere on X are not read. */
         replies: boolean;
     }
 }

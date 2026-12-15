@@ -7,15 +7,15 @@ export interface Thread {
     profileId: string;
     accountId: string;
     network: Rizamo.Network;
-    /** comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: not collected yet. */
+    /** comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook read them today. */
     kind: Thread.Kind;
     /** Reviews: the stars, the reviewer's photos and videos, and Google's check of the reply. Null for every other kind. */
     review: Thread.Review | null;
-    /** The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. */
+    /** The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption but not who wrote a comment, shown as "Instagram user". */
     contact: Rizamo.Contact | null;
     /** Comments: the Rizamo post (`post_`) the comment is on, when it went out through Rizamo. Null on posts made elsewhere, and for messages. */
     postId: string | null;
-    /** Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. */
+    /** Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. Null for mentions, which are on another account's post. */
     networkPostId: string | null;
     /** The newest message's text, or what it is when it has none (`Photo`, `Story mention`). Empty when the network does not say. */
     preview: string;
@@ -27,10 +27,14 @@ export interface Thread {
     sentiment: Thread.Sentiment;
     /** Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments. */
     replyWindowEndsAt: string | null;
+    /** Mentions: whether the caption or a comment mentions the account. Null for every other kind. */
+    mention: Thread.Mention | null;
+    /** Comments on Instagram and Facebook: the one private message the person got about their first comment, sent with `Reply privately to a comment` or by a comment automation. Meta takes one per comment, within 7 days of it. Null until then, and for every other kind. */
+    privateReply: Thread.PrivateReply | null;
 }
 
 export namespace Thread {
-    /** comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: not collected yet. */
+    /** comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook read them today. */
     export const Kind = {
         Comment: "comment",
         Dm: "dm",
@@ -96,4 +100,25 @@ export namespace Thread {
         Negative: "negative",
     } as const;
     export type Sentiment = (typeof Sentiment)[keyof typeof Sentiment];
+
+    export interface Mention {
+        /** caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment. */
+        in: Mention.In;
+    }
+
+    export namespace Mention {
+        /** caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment. */
+        export const In = {
+            Caption: "caption",
+            Comment: "comment",
+        } as const;
+        export type In = (typeof In)[keyof typeof In];
+    }
+
+    export interface PrivateReply {
+        /** When it was sent. */
+        at: string;
+        /** The conversation with the person (a `dm` thread) it went to. Null when that conversation is no longer in Rizamo. */
+        threadId: string | null;
+    }
 }

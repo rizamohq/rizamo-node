@@ -24,7 +24,7 @@ export namespace MetricsRefresh {
             reason: string | null;
             /** When its numbers can be asked for again: an hour after the last ask. Null when something other than the hour keeps it from being read. */
             askAgainAt: string | null;
-            /** What the read may cost, where the network bills reads: on X $0.005 a post read, the post and each published part of its thread, nothing for a post already read that UTC day. Null on other networks, and when not queued. */
+            /** What the read may cost, where the network bills reads: on X $0.006 a post read, the post and each published part of its thread, nothing for a post already read that UTC day. Null on other networks, and when not queued. */
             cost: Item.Cost | null;
         }
 
@@ -32,7 +32,7 @@ export namespace MetricsRefresh {
             export interface Cost {
                 /** In US dollars. */
                 usd: number;
-                /** The price in words, such as "$0.20: this post has a link". Rizamo never moves a link or changes the text. */
+                /** The price in words, such as "$0.23: this post has a link". Rizamo never moves a link or changes the text. */
                 message: string;
             }
         }

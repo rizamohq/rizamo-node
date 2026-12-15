@@ -29,7 +29,7 @@ export class BillingClient {
     }
 
     /**
-     * Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, at X's own price, where X is offered.
+     * Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, where X is offered.
      *
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -211,7 +211,7 @@ export class BillingClient {
     }
 
     /**
-     * Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     * Every change to the team's balance, newest first: top-ups, X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
      *
      * @param {Rizamo.LinesBillingRequest} request
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -438,7 +438,7 @@ export class BillingClient {
     }
 
     /**
-     * The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to, and every other line (a top-up, a charge given back, a refund, a dispute) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+     * The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to net of those X refused and Rizamo gave back that day (`givenBack`), and every other line (a top-up, a refund or a dispute with the top-up it belongs to, a charge given back on a later day) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
      *
      * @param {Rizamo.DaysBillingRequest} request
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.

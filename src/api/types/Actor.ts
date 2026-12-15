@@ -25,6 +25,7 @@ export namespace Actor {
             Perplexity: "perplexity",
             Openclaw: "openclaw",
             Muse: "muse",
+            Okou: "okou",
             N8N: "n8n",
             Make: "make",
             Zapier: "zapier",
