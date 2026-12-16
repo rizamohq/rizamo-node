@@ -107,6 +107,7 @@ describe("BillingClient", () => {
                     postId: null,
                     accountId: "acc_01m87g3y40f2kq8vd5x6tn1hzr",
                     reference: "1987321654098765432",
+                    note: "note",
                     networkUrl: "https://x.com/cafelumen/status/1987321654098765432",
                     topUp: null,
                 },
@@ -382,6 +383,7 @@ describe("BillingClient", () => {
                     postId: null,
                     networkUrl: null,
                     lineId: null,
+                    note: "note",
                     topUp: null,
                 },
                 {
@@ -397,6 +399,7 @@ describe("BillingClient", () => {
                     postId: "post_01m47bjzm0edmtk7w6gp7br39v",
                     networkUrl: null,
                     lineId: null,
+                    note: "note",
                     topUp: null,
                 },
                 {
@@ -412,6 +415,7 @@ describe("BillingClient", () => {
                     postId: null,
                     networkUrl: null,
                     lineId: "bal_01m4v9ws80fmy4v5gn3x6j4q2b",
+                    note: "note",
                     topUp: null,
                 },
             ],

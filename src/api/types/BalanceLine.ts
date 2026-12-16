@@ -3,7 +3,7 @@
 export interface BalanceLine {
     id: string;
     at: string;
-    /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+    /** top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
     kind: BalanceLine.Kind;
     /** What it added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     amount: number;
@@ -17,6 +17,8 @@ export interface BalanceLine {
     accountId: string | null;
     /** What else names a charge: the post's target for publishing, X's post id for a delete, a post's read, a reply received, a reply answered or a reply hidden, X's user id for an account's read, or the connect attempt for connecting. Null or left out when there is none. */
     reference?: (string | null) | undefined;
+    /** Why Rizamo added a `credit`, in Rizamo's words. Null or left out for every other kind. */
+    note?: (string | null) | undefined;
     /** The X post a charge paid for, on X, where its line says so for certain: a post read's post, a reply received, the reply an answer from the inbox went to, or a reply hidden or shown again. Null for publishing (`postId` is the post in Rizamo), a delete (the post is gone), a user read and every other kind of line. */
     networkUrl: string | null;
     /** The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind. */
@@ -24,9 +26,10 @@ export interface BalanceLine {
 }
 
 export namespace BalanceLine {
-    /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+    /** top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
     export const Kind = {
         TopUp: "top_up",
+        Credit: "credit",
         Charge: "charge",
         Release: "release",
         Refund: "refund",

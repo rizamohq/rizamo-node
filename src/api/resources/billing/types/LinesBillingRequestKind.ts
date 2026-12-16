@@ -3,6 +3,7 @@
 /** Only lines of this kind. */
 export const LinesBillingRequestKind = {
     TopUp: "top_up",
+    Credit: "credit",
     Charge: "charge",
     Release: "release",
     Refund: "refund",

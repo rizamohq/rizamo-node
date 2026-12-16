@@ -10,9 +10,9 @@ export interface BalanceUsage {
     currency: BalanceUsage.Currency;
     /** What X's calls cost in the period, less what was given back: what the balance paid. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     spent: number;
-    /** How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
+    /** How much the balance moved in the period: every line added up, top-ups, credits, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent. */
     change: number;
-    /** The period's lines by kind: its top-ups, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out. */
+    /** The period's lines by kind: its top-ups, credits from Rizamo, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out. */
     byKind: BalanceUsage.ByKind.Item[];
     /** What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads and replies received. A kind that came to nothing is left out. */
     byAction: Rizamo.BalanceActionSpent[];
@@ -29,7 +29,7 @@ export namespace BalanceUsage {
 
     export namespace ByKind {
         export interface Item {
-            /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+            /** top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
             kind: Item.Kind;
             /** How many lines. */
             count: number;
@@ -38,9 +38,10 @@ export namespace BalanceUsage {
         }
 
         export namespace Item {
-            /** top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
+            /** top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back. */
             export const Kind = {
                 TopUp: "top_up",
+                Credit: "credit",
                 Charge: "charge",
                 Release: "release",
                 Refund: "refund",

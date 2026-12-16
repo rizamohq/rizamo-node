@@ -11,7 +11,7 @@ export interface Thread {
     kind: Thread.Kind;
     /** Reviews: the stars, the reviewer's photos and videos, and Google's check of the reply. Null for every other kind. */
     review: Thread.Review | null;
-    /** The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption but not who wrote a comment, shown as "Instagram user". */
+    /** The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption, and may not name who wrote a comment, shown then as "Instagram user". */
     contact: Rizamo.Contact | null;
     /** Comments: the Rizamo post (`post_`) the comment is on, when it went out through Rizamo. Null on posts made elsewhere, and for messages. */
     postId: string | null;
@@ -104,6 +104,8 @@ export namespace Thread {
     export interface Mention {
         /** caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment. */
         in: Mention.In;
+        /** The post on the network, as Instagram's link. Null when Instagram does not give it. */
+        url: string | null;
     }
 
     export namespace Mention {
