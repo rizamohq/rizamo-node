@@ -25,6 +25,8 @@ export * from "./CommentAutomationTest.js";
 export * from "./ConnectLink.js";
 export * from "./Contact.js";
 export * from "./DetailsAt.js";
+export * from "./DiscordChannel.js";
+export * from "./DiscordChannels.js";
 export * from "./Error_.js";
 export * from "./Event.js";
 export * from "./EventType.js";

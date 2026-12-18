@@ -1546,6 +1546,284 @@ describe("AccountsClient", () => {
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });
 
+    test("discordChannels (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            accountId: "acc_01m9d4q7x2c8rbn3w5t6kpz1vh",
+            items: [
+                {
+                    id: "1180000000000000001",
+                    name: "announcements",
+                    kind: "announcement",
+                    category: "Lumen",
+                    canPost: true,
+                    problem: null,
+                    tags: [{ id: "id", name: "name", emoji: null }],
+                    requiresTag: false,
+                },
+                {
+                    id: "1180000000000000002",
+                    name: "general",
+                    kind: "text",
+                    category: "Lumen",
+                    canPost: true,
+                    problem: null,
+                    tags: [{ id: "id", name: "name", emoji: null }],
+                    requiresTag: false,
+                },
+                {
+                    id: "1180000000000000003",
+                    name: "menu-ideas",
+                    kind: "forum",
+                    category: "Lumen",
+                    canPost: true,
+                    problem: null,
+                    tags: [
+                        { id: "1180000000000000101", name: "Breakfast", emoji: "🥐" },
+                        { id: "1180000000000000102", name: "Drinks", emoji: null },
+                    ],
+                    requiresTag: true,
+                },
+                {
+                    id: "1180000000000000004",
+                    name: "staff",
+                    kind: "text",
+                    category: null,
+                    canPost: false,
+                    problem:
+                        "Rizamo's bot cannot see this channel: in Discord, give its role View Channel in the channel's permissions.",
+                    tags: [{ id: "id", name: "name", emoji: null }],
+                    requiresTag: false,
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m9d4q7x2c8rbn3w5t6kpz1vh/discord/channels")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.discordChannels({
+            id: "acc_01m9d4q7x2c8rbn3w5t6kpz1vh",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("discordChannels (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("discordChannels (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("discordChannels (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("discordChannels (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("discordChannels (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("discordChannels (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("discordChannels (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("discordChannels (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("discordChannels (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("discordChannels (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/discord/channels")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.discordChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
     test("searchMusic (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });

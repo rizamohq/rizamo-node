@@ -15,6 +15,7 @@ export interface TargetOptions {
     bluesky?: TargetOptions.Bluesky | undefined;
     telegram?: TargetOptions.Telegram | undefined;
     x?: TargetOptions.X | undefined;
+    discord?: TargetOptions.Discord | undefined;
 }
 
 export namespace TargetOptions {
@@ -446,6 +447,45 @@ export namespace TargetOptions {
             options: string[];
             /** How long it stays open, in minutes: 5 to 10,080 (7 days). */
             minutes: number;
+        }
+    }
+
+    export interface Discord {
+        /** Required: the channel the message goes to, by Discord's id (its digits). GET /v1/accounts/{id}/discord/channels lists the server's channels, for the person to choose; there is no default. */
+        channelId?: string | undefined;
+        /** A forum or media channel's post: its title, up to 100 characters, required there. Other channels take none. */
+        title?: string | undefined;
+        /** A forum or media channel's post: up to 5 of the channel's tags, by Discord's id, from its listing. A channel that requires a tag needs one. */
+        tagIds?: string[] | undefined;
+        /** A text or announcement channel's message: opens a thread under it with this name, up to 100 characters, for replies. */
+        threadName?: string | undefined;
+        /** A poll in the message, which takes no files. The text, if any, goes above it. Nothing of it changes once it is live. */
+        poll?: Discord.Poll | undefined;
+        /** Sends the message without notifying anyone (Discord's @silent): mentions still show, with no sound or push. */
+        silent?: boolean | undefined;
+        /** The previews of the links in the text. Left out, the message has them; false leaves them out. */
+        linkPreview?: boolean | undefined;
+        /** An announcement channel's message: also sent to every server that follows the channel. Left out, it is; false keeps it in this server. Other channels ignore it. */
+        crosspost?: boolean | undefined;
+        /** The name the message shows, up to 80 characters, without "clyde" or "discord". Left out: the server's name. */
+        username?: string | undefined;
+        /** The picture the message shows, by a link to an image. Left out: the server's icon. */
+        pictureUrl?: string | undefined;
+    }
+
+    export namespace Discord {
+        /**
+         * A poll in the message, which takes no files. The text, if any, goes above it. Nothing of it changes once it is live.
+         */
+        export interface Poll {
+            /** Up to 300 characters. */
+            question: string;
+            /** 2 to 10 answers, each up to 55 characters. */
+            answers: string[];
+            /** How long it stays open, in hours: 1 to 768 (32 days). Left out: 24. */
+            hours: number;
+            /** People may pick more than one answer. Left out: one. */
+            multiple: boolean;
         }
     }
 }

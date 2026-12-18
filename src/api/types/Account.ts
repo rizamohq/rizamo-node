@@ -51,6 +51,7 @@ export namespace Account {
         Pinterest: "pinterest",
         Telegram: "telegram",
         X: "x",
+        Discord: "discord",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
 

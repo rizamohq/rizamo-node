@@ -932,6 +932,71 @@ await client.accounts.pinterestBoardSections({
 </dl>
 </details>
 
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">discordChannels</a>({ ...params }) -> Rizamo.DiscordChannels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The text, announcement, forum and media channels of a Discord account's server, read from Discord now and never kept, each with whether Rizamo's bot can post there and, if not, why. Every message goes to one channel, named by `options.discord.channelId`; a forum or media channel's post takes a title and the channel's tags.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.discordChannels({
+    id: "acc_01m9d4q7x2c8rbn3w5t6kpz1vh"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.DiscordChannelsAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchMusic</a>({ ...params }) -> Rizamo.SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>

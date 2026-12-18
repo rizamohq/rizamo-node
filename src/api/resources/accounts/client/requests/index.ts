@@ -1,4 +1,5 @@
 export type { CreatePinterestBoardAccountsRequest } from "./CreatePinterestBoardAccountsRequest.js";
+export type { DiscordChannelsAccountsRequest } from "./DiscordChannelsAccountsRequest.js";
 export type { GetAccountsRequest } from "./GetAccountsRequest.js";
 export type { ListAccountsRequest } from "./ListAccountsRequest.js";
 export type { PinterestBoardSectionsAccountsRequest } from "./PinterestBoardSectionsAccountsRequest.js";
