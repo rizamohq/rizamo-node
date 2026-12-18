@@ -483,9 +483,9 @@ export namespace TargetOptions {
             /** 2 to 10 answers, each up to 55 characters. */
             answers: string[];
             /** How long it stays open, in hours: 1 to 768 (32 days). Left out: 24. */
-            hours: number;
+            hours?: number | undefined;
             /** People may pick more than one answer. Left out: one. */
-            multiple: boolean;
+            multiple?: boolean | undefined;
         }
     }
 }

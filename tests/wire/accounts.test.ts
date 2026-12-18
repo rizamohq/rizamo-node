@@ -1560,6 +1560,7 @@ describe("AccountsClient", () => {
                     category: "Lumen",
                     canPost: true,
                     problem: null,
+                    note: "Rizamo's bot can post here, but not send its messages on to the servers that follow the channel: in Discord, give its role Send Messages in the channel's permissions.",
                     tags: [{ id: "id", name: "name", emoji: null }],
                     requiresTag: false,
                 },
@@ -1570,6 +1571,7 @@ describe("AccountsClient", () => {
                     category: "Lumen",
                     canPost: true,
                     problem: null,
+                    note: null,
                     tags: [{ id: "id", name: "name", emoji: null }],
                     requiresTag: false,
                 },
@@ -1580,6 +1582,7 @@ describe("AccountsClient", () => {
                     category: "Lumen",
                     canPost: true,
                     problem: null,
+                    note: null,
                     tags: [
                         { id: "1180000000000000101", name: "Breakfast", emoji: "🥐" },
                         { id: "1180000000000000102", name: "Drinks", emoji: null },
@@ -1594,6 +1597,7 @@ describe("AccountsClient", () => {
                     canPost: false,
                     problem:
                         "Rizamo's bot cannot see this channel: in Discord, give its role View Channel in the channel's permissions.",
+                    note: null,
                     tags: [{ id: "id", name: "name", emoji: null }],
                     requiresTag: false,
                 },

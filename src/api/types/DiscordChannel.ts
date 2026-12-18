@@ -12,6 +12,8 @@ export interface DiscordChannel {
     canPost: boolean;
     /** Why Rizamo cannot post there, and what the server's admin changes in Discord; null when it can. */
     problem: string | null;
+    /** Where Rizamo can post: what its posts there will not do, and what the server's admin changes in Discord, such as an announcement channel whose messages the bot cannot send on to following servers. Null when nothing. */
+    note: string | null;
     /** A forum or media channel's tags, which a post can carry (up to 5). Empty for other channels. */
     tags: DiscordChannel.Tags.Item[];
     /** The forum or media channel asks every post for a tag: `options.discord.tagIds` needs one at least. */
