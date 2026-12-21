@@ -6,7 +6,7 @@
         "namespaceExport": "Rizamo",
         "allowExtraFields": true,
         "packageJson": {
-            "description": "The official TypeScript SDK for the Rizamo API: publish, schedule and measure social posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube, Google Business Profile, X, Bluesky and Telegram, answer comments, messages and reviews, and receive webhooks.",
+            "description": "The official TypeScript SDK for the Rizamo API: publish, schedule and measure social posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube, Google Business Profile, X, Bluesky, Telegram and Discord, answer comments, messages and reviews, and receive webhooks.",
             "keywords": [
                 "rizamo",
                 "social-media",
@@ -23,6 +23,7 @@
                 "twitter-api",
                 "bluesky-api",
                 "telegram-api",
+                "discord-api",
                 "schedule-posts",
                 "publishing",
                 "ai-agents",
@@ -40,10 +41,10 @@
             }
         }
     },
-    "originGitCommit": "1674f5430ca42fe331a80db16ae7f644c2e68358",
+    "originGitCommit": "2c5f1eccb2726ebd8275ef9c30e0e4ed30049931",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "1.32.0",
+    "requestedVersion": "1.33.0",
     "ciProvider": "github",
-    "sdkVersion": "1.32.0"
+    "sdkVersion": "1.33.0"
 }
