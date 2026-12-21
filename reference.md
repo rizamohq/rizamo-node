@@ -5714,3 +5714,72 @@ await client.webhooks.replayRange({
 </dl>
 </details>
 
+## Feedback
+<details><summary><code>client.feedback.<a href="/src/api/resources/feedback/client/Client.ts">send</a>({ ...params }) -> Rizamo.SendFeedbackResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reports a problem with the API or MCP server, or suggests something they lack, to the people who build Rizamo. The team and the key or agent are added to it. The same report again is counted on the first one, and a team sends up to 20 different ones in 24 hours. Any key may send it, whatever its scopes. Reports are read, not answered: for help with an account, write to hi@rizamo.com.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.feedback.send({
+    kind: "problem",
+    message: "validate_post passed a 95-second Instagram Story, then create_post refused it as too long. Expected both to answer the same.",
+    tool: "validate_post",
+    requestId: "req_4f1c2b7e9a0d4c6b8e2f1a3d5c7b9e0f"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SendFeedbackRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FeedbackClient.IdempotentRequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+

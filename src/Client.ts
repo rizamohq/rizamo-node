@@ -6,6 +6,7 @@ import { BillingClient } from "./api/resources/billing/client/Client.js";
 import { CommentAutomationsClient } from "./api/resources/commentAutomations/client/Client.js";
 import { ConnectClient } from "./api/resources/connect/client/Client.js";
 import { EventsClient } from "./api/resources/events/client/Client.js";
+import { FeedbackClient } from "./api/resources/feedback/client/Client.js";
 import { FieldsClient } from "./api/resources/fields/client/Client.js";
 import { InboxClient } from "./api/resources/inbox/client/Client.js";
 import { LinksClient } from "./api/resources/links/client/Client.js";
@@ -44,6 +45,7 @@ export class RizamoClient {
     protected _billing: BillingClient | undefined;
     protected _events: EventsClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
+    protected _feedback: FeedbackClient | undefined;
 
     constructor(options: RizamoClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -111,6 +113,10 @@ export class RizamoClient {
 
     public get webhooks(): WebhooksClient {
         return (this._webhooks ??= new WebhooksClient(this._options));
+    }
+
+    public get feedback(): FeedbackClient {
+        return (this._feedback ??= new FeedbackClient(this._options));
     }
 
     /**

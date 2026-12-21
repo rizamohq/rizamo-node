@@ -143,7 +143,7 @@ export namespace TargetOptions {
         privacyLevel?: Tiktok.PrivacyLevel | undefined;
         /** Photos: a title shown above the caption, up to 90 characters. */
         title?: string | undefined;
-        /** Photos: let TikTok pick the music. Not together with `music`. */
+        /** Photos: true lets TikTok pick the music. TikTok is refusing photo posts without a track since 18 December 2026, so when it refuses one, Rizamo sends it with a calm lofi track from TikTok's Commercial Music Library, also when this is left out; the target's `error` names the track. false never adds one, and TikTok may refuse the post. Not together with `music`. */
         autoAddMusic?: boolean | undefined;
         /** Music from TikTok's library, for a video or photo post that publishes (not a draft, not with autoAddMusic). Photos take only trackId. */
         music?: Tiktok.Music | undefined;

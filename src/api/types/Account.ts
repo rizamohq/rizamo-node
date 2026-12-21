@@ -20,7 +20,7 @@ export interface Account {
     login: Account.Login;
     /** When the network will end access unless someone logs in again (TikTok: a year after the first login; LinkedIn: 60 days after each login; Threads: 90 days after the login, moved on while Rizamo refreshes a public profile's token). */
     reconnectBy: string | null;
-    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok and LinkedIn Pages). */
+    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok, LinkedIn Pages and Bluesky). */
     capabilities: Rizamo.Capability[];
     /** The formats this account can publish. */
     formats: Rizamo.PostFormat[];
