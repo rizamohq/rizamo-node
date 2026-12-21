@@ -20,12 +20,14 @@ export interface Account {
     login: Account.Login;
     /** When the network will end access unless someone logs in again (TikTok: a year after the first login; LinkedIn: 60 days after each login; Threads: 90 days after the login, moved on while Rizamo refreshes a public profile's token). */
     reconnectBy: string | null;
-    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, and TikTok, for now). */
+    /** What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok and LinkedIn Pages). */
     capabilities: Rizamo.Capability[];
     /** The formats this account can publish. */
     formats: Rizamo.PostFormat[];
     /** True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network. */
     messagesOff: boolean;
+    /** True when the account gets no mentions only because of its login: it was connected before Rizamo asked its network for them (16 December 2026), or the person did not allow them. Logging in again brings them. Facebook Pages and TikTok accounts only, never a TikTok account without TikTok's Advanced Access, which gets none either way. False on every other account. */
+    mentionsNeedLogin: boolean;
     /** An X account's settings, which `Change an X account's settings` changes. Null on other networks. */
     x: Account.X | null;
 }

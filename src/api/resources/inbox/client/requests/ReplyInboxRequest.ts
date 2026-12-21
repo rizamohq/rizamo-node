@@ -14,4 +14,6 @@ export interface ReplyInboxRequest {
     text: string;
     /** A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent. */
     retryOf?: string;
+    /** True when a person wrote this reply, never for one an automation or an AI wrote: Meta may limit an account that says so falsely. A message on a Facebook Page, or on an Instagram account connected through Facebook (the account's `login` is `facebook`), then takes it for 7 days after the person's last one instead of 24 hours (Meta's human agent tag). It changes nothing before then, nor on comments. Refused from MCP agents. */
+    humanAgent?: boolean;
 }

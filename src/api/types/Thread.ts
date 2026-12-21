@@ -25,7 +25,7 @@ export interface Thread {
     assignee: Rizamo.Actor | null;
     /** Not computed yet: always `neutral` until Rizamo reads sentiment, so do not rely on it. */
     sentiment: Thread.Sentiment;
-    /** Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments. */
+    /** Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). On an account whose `login` is `facebook`, a reply a person writes still goes out for 6 more days, sent with `humanAgent`. Null where the network sets no limit, as for comments. */
     replyWindowEndsAt: string | null;
     /** Mentions: whether the caption or a comment mentions the account. Null for every other kind. */
     mention: Thread.Mention | null;

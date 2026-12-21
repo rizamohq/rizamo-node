@@ -37,6 +37,7 @@ describe("AccountsClient", () => {
                     ],
                     formats: ["feed", "carousel", "reel", "story"],
                     messagesOff: false,
+                    mentionsNeedLogin: false,
                     x: null,
                 },
                 {
@@ -56,6 +57,7 @@ describe("AccountsClient", () => {
                     capabilities: ["publish", "delete_posts", "edit_posts", "comments", "messages", "analytics"],
                     formats: ["feed", "reel", "story"],
                     messagesOff: false,
+                    mentionsNeedLogin: false,
                     x: null,
                 },
                 {
@@ -75,6 +77,7 @@ describe("AccountsClient", () => {
                     capabilities: ["publish", "comments", "analytics", "music"],
                     formats: ["video", "photo"],
                     messagesOff: false,
+                    mentionsNeedLogin: false,
                     x: null,
                 },
                 {
@@ -94,6 +97,7 @@ describe("AccountsClient", () => {
                     capabilities: ["publish", "delete_posts", "comments", "analytics"],
                     formats: ["feed", "carousel"],
                     messagesOff: false,
+                    mentionsNeedLogin: false,
                     x: null,
                 },
             ],
@@ -231,6 +235,7 @@ describe("AccountsClient", () => {
             ],
             formats: ["feed", "carousel", "reel", "story"],
             messagesOff: false,
+            mentionsNeedLogin: false,
             x: null,
         };
 
@@ -561,6 +566,7 @@ describe("AccountsClient", () => {
             ],
             formats: ["feed", "carousel", "reel", "story"],
             messagesOff: false,
+            mentionsNeedLogin: false,
             x: null,
         };
 
@@ -2305,6 +2311,7 @@ describe("AccountsClient", () => {
             capabilities: ["publish", "delete_posts", "analytics", "comments"],
             formats: ["feed"],
             messagesOff: false,
+            mentionsNeedLogin: false,
             x: { reads: true, replies: false },
         };
 
