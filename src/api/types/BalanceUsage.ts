@@ -14,7 +14,7 @@ export interface BalanceUsage {
     change: number;
     /** The period's lines by kind: its top-ups, credits from Rizamo, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out. */
     byKind: BalanceUsage.ByKind.Item[];
-    /** What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads and replies received. A kind that came to nothing is left out. */
+    /** What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads, replies received, mentions received and reposts of mentions. A kind that came to nothing is left out. */
     byAction: Rizamo.BalanceActionSpent[];
     /** The same by account, the most spent first. */
     byAccount: BalanceUsage.ByAccount.Item[];

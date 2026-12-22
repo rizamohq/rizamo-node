@@ -2308,11 +2308,11 @@ describe("AccountsClient", () => {
             connectionId: "conn_01m87h4z80e3mr9we6y7vp2j0s",
             login: "x",
             reconnectBy: null,
-            capabilities: ["publish", "delete_posts", "analytics", "comments"],
+            capabilities: ["publish", "delete_posts", "analytics", "comments", "mentions"],
             formats: ["feed"],
             messagesOff: false,
             mentionsNeedLogin: false,
-            x: { reads: true, replies: false },
+            x: { reads: true, replies: false, mentions: false },
         };
 
         server

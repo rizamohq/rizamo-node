@@ -11,5 +11,7 @@ export const LinesBillingRequestAction = {
     PostRead: "post_read",
     UserRead: "user_read",
     ReplyReceived: "reply_received",
+    MentionReceived: "mention_received",
+    MentionRepost: "mention_repost",
 } as const;
 export type LinesBillingRequestAction = (typeof LinesBillingRequestAction)[keyof typeof LinesBillingRequestAction];
