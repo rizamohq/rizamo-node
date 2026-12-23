@@ -22,6 +22,8 @@ export interface PostDetails {
     viewer_demographics?: Rizamo.AudienceBreakdowns | undefined;
     /** Its poll's answers in their order, each with its share of the votes in percent, as the network gives it; the votes themselves are the `votes` metric. From Instagram feeds and carousels and reels and Threads feeds. */
     poll?: PostDetails.Poll.Item[] | undefined;
+    /** When its poll stops taking votes, in UTC, as the network gives it. A read an hour or more after that has the final votes (and shares, where the network gives them), and Rizamo reads them no more. From Instagram feeds and carousels and reels, Threads feeds and Discord posts. */
+    poll_closes_at?: string | undefined;
 }
 
 export namespace PostDetails {

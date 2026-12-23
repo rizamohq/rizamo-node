@@ -94,7 +94,7 @@ export namespace TargetOptions {
         export interface Poll {
             /** 2 to 4 answers, each up to 25 characters (an emoji counts as one), in order. */
             options: string[];
-            /** Keeps the poll open longer than Instagram's default. */
+            /** Keeps the poll open longer than Instagram's default of 3 days. Instagram's API then gives no closing time, so `details.poll_closes_at` stays empty. */
             extendedDuration?: boolean | undefined;
         }
     }

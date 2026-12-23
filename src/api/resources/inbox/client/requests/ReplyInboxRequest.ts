@@ -12,6 +12,8 @@ export interface ReplyInboxRequest {
     id: string;
     /** The reply, as the account sends it. */
     text: string;
+    /** Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it. */
+    mention?: string;
     /** A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent. */
     retryOf?: string;
     /** True when a person wrote this reply, never for one an automation or an AI wrote: Meta may limit an account that says so falsely. A message on a Facebook Page, or on an Instagram account connected through Facebook (the account's `login` is `facebook`), then takes it for 7 days after the person's last one instead of 24 hours (Meta's human agent tag). It changes nothing before then, nor on comments. Refused from MCP agents. */
