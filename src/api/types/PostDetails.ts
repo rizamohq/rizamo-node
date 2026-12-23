@@ -20,6 +20,8 @@ export interface PostDetails {
     retention?: PostDetails.Retention | undefined;
     /** Who watched it, by age, gender, country and city: the groups the network gives, largest first, each as a share in percent (`percent`, its `count` 0) or as views (`count`), as the network gives it, never one worked out from the other. From Facebook reels and TikTok posts. A part the network does not give is empty (TikTok gives no ages per video, Facebook no cities). */
     viewer_demographics?: Rizamo.AudienceBreakdowns | undefined;
+    /** Its poll's answers in their order, each with its share of the votes in percent, as the network gives it; the votes themselves are the `votes` metric. From Instagram feeds and carousels and reels and Threads feeds. */
+    poll?: PostDetails.Poll.Item[] | undefined;
 }
 
 export namespace PostDetails {
@@ -85,6 +87,17 @@ export namespace PostDetails {
                 /** Viewers still watching, in percent of those who started. */
                 percent: number;
             }
+        }
+    }
+
+    export type Poll = Poll.Item[];
+
+    export namespace Poll {
+        export interface Item {
+            /** The answer, as the poll shows it. */
+            answer: string;
+            /** Its share of the votes, in percent, as the network gives it. */
+            percent: number;
         }
     }
 }

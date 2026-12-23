@@ -42,6 +42,8 @@ export namespace TargetOptions {
         userTags?: Instagram.UserTags.Item[] | undefined;
         /** Reels: publish it as a trial reel, shown to people who do not follow the account first. manual: someone shares it with followers in the Instagram app. performance: Instagram shares it with followers if it does well. */
         trialReel?: Instagram.TrialReel | undefined;
+        /** Feed posts, carousels and reels, on accounts connected through Facebook Login: a poll under the caption, which is its question, so the post needs a text. Not on stories, and nothing of it changes once it is live. If Instagram publishes the post without it, its target's `error` says so. */
+        poll?: Instagram.Poll | undefined;
     }
 
     export namespace Instagram {
@@ -85,6 +87,16 @@ export namespace TargetOptions {
             Performance: "performance",
         } as const;
         export type TrialReel = (typeof TrialReel)[keyof typeof TrialReel];
+
+        /**
+         * Feed posts, carousels and reels, on accounts connected through Facebook Login: a poll under the caption, which is its question, so the post needs a text. Not on stories, and nothing of it changes once it is live. If Instagram publishes the post without it, its target's `error` says so.
+         */
+        export interface Poll {
+            /** 2 to 4 answers, each up to 25 characters (an emoji counts as one), in order. */
+            options: string[];
+            /** Keeps the poll open longer than Instagram's default. */
+            extendedDuration?: boolean | undefined;
+        }
     }
 
     export interface Facebook {
