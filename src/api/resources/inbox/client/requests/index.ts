@@ -1,4 +1,5 @@
 export type { DeleteCommentInboxRequest } from "./DeleteCommentInboxRequest.js";
+export type { EditReplyInboxRequest } from "./EditReplyInboxRequest.js";
 export type { GetInboxRequest } from "./GetInboxRequest.js";
 export type { HideCommentInboxRequest } from "./HideCommentInboxRequest.js";
 export type { LikeCommentInboxRequest } from "./LikeCommentInboxRequest.js";

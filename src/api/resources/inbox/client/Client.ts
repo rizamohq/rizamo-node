@@ -1059,7 +1059,7 @@ export class InboxClient {
     }
 
     /**
-     * Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages, where the like is the Page's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+     * Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
      *
      * @param {Rizamo.LikeCommentInboxRequest} request
      * @param {InboxClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
@@ -1174,6 +1174,125 @@ export class InboxClient {
             _response.rawResponse,
             "POST",
             "/inbox/threads/{id}/messages/{messageId}/like",
+        );
+    }
+
+    /**
+     * Changes the text of a Facebook Page's own reply to a comment, on Facebook, then records it on the message. `text` replaces the whole text. When the reply tags someone, their name must stay in it, as the thread shows it, and the tag stays with it; a text without the name is refused. Other networks, private messages and other people's comments are refused. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+     *
+     * @param {Rizamo.EditReplyInboxRequest} request
+     * @param {InboxClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.ContentTooLargeError}
+     * @throws {@link Rizamo.UnsupportedMediaTypeError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.inbox.editReply({
+     *         id: "thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+     *         messageId: "msg_01m4e3wc00ecj9ez6jrr2c6eaj",
+     *         text: "Yes, oat milk is free on Fridays!"
+     *     })
+     */
+    public editReply(
+        request: Rizamo.EditReplyInboxRequest,
+        requestOptions?: InboxClient.IdempotentRequestOptions,
+    ): core.HttpResponsePromise<Rizamo.Message> {
+        return core.HttpResponsePromise.fromPromise(this.__editReply(request, requestOptions));
+    }
+
+    private async __editReply(
+        request: Rizamo.EditReplyInboxRequest,
+        requestOptions?: InboxClient.IdempotentRequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.Message>> {
+        const { id, messageId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": requestOptions?.idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `inbox/threads/${core.url.encodePathParam(id, errors.RizamoError)}/messages/${core.url.encodePathParam(messageId, errors.RizamoError)}/edit`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.Message, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 413:
+                    throw new Rizamo.ContentTooLargeError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 415:
+                    throw new Rizamo.UnsupportedMediaTypeError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/inbox/threads/{id}/messages/{messageId}/edit",
         );
     }
 }

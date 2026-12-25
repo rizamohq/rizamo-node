@@ -16,6 +16,7 @@ export interface TargetOptions {
     telegram?: TargetOptions.Telegram | undefined;
     x?: TargetOptions.X | undefined;
     discord?: TargetOptions.Discord | undefined;
+    mastodon?: TargetOptions.Mastodon | undefined;
 }
 
 export namespace TargetOptions {
@@ -40,6 +41,8 @@ export namespace TargetOptions {
         isAiGenerated?: boolean | undefined;
         /** People tagged on the post, up to 20 on each file, public accounts only. Images need `x` and `y` for each tag; videos and reels take the username alone; on stories `x` and `y` are optional. On a carousel, `mediaIndex` picks the file. */
         userTags?: Instagram.UserTags.Item[] | undefined;
+        /** Feed posts, carousels and reels, on accounts connected through Facebook Login: Instagram's "Paid partnership" label. `{}` for the label alone. A brand that has not approved the account before is asked by Instagram, and its name shows once it accepts. Instagram does not let every account name brands: then use the label alone. If Instagram refuses the label or a brand, the post does not go out, so it never goes out unlabelled. */
+        paidPartnership?: Instagram.PaidPartnership | undefined;
         /** Reels: publish it as a trial reel, shown to people who do not follow the account first. manual: someone shares it with followers in the Instagram app. performance: Instagram shares it with followers if it does well. */
         trialReel?: Instagram.TrialReel | undefined;
         /** Feed posts, carousels and reels, on accounts connected through Facebook Login: a poll under the caption, which is its question, so the post needs a text. Not on stories, and nothing of it changes once it is live. If Instagram publishes the post without it, its target's `error` says so. */
@@ -79,6 +82,14 @@ export namespace TargetOptions {
                 /** Carousels: which file the tag goes on, from 0 (the first, the default). */
                 mediaIndex?: number | undefined;
             }
+        }
+
+        /**
+         * Feed posts, carousels and reels, on accounts connected through Facebook Login: Instagram's "Paid partnership" label. `{}` for the label alone. A brand that has not approved the account before is asked by Instagram, and its name shows once it accepts. Instagram does not let every account name brands: then use the label alone. If Instagram refuses the label or a brand, the post does not go out, so it never goes out unlabelled.
+         */
+        export interface PaidPartnership {
+            /** Up to 2 usernames of the brands paying for the post: professional accounts, not the account itself. Left out, the label names no brand. */
+            sponsors?: string[] | undefined;
         }
 
         /** Reels: publish it as a trial reel, shown to people who do not follow the account first. manual: someone shares it with followers in the Instagram app. performance: Instagram shares it with followers if it does well. */
@@ -499,5 +510,42 @@ export namespace TargetOptions {
             /** People may pick more than one answer. Left out: one. */
             multiple?: boolean | undefined;
         }
+    }
+
+    export interface Mastodon {
+        /** Posts without files: a poll under the text. */
+        poll?: Mastodon.Poll | undefined;
+        /** A line shown in place of the post until the person opens it (Mastodon's content warning), on every post of a thread. It counts toward the post's length. */
+        contentWarning?: string | undefined;
+        /** The images or video show blurred until the person opens them. A content warning does it too. */
+        sensitive?: boolean | undefined;
+        /** public: everyone, and the server's public timelines. unlisted: everyone, but not in those timelines or in search. followers: the account's followers only. Left out: the account's own default. */
+        visibility?: Mastodon.Visibility | undefined;
+        /** The post's language, an ISO 639 code (en, pt, de), for people who filter by language. Left out: the account's own default. */
+        language?: string | undefined;
+    }
+
+    export namespace Mastodon {
+        /**
+         * Posts without files: a poll under the text.
+         */
+        export interface Poll {
+            /** 2 to 4 answers, each different and up to 50 characters. */
+            options: string[];
+            /** How long it stays open, in minutes: 5 to 43,829 (a month). */
+            minutes: number;
+            /** People may pick more than one answer. Left out: one. */
+            multiple?: boolean | undefined;
+            /** The counts stay hidden until the poll closes. Left out: they show. */
+            hideTotals?: boolean | undefined;
+        }
+
+        /** public: everyone, and the server's public timelines. unlisted: everyone, but not in those timelines or in search. followers: the account's followers only. Left out: the account's own default. */
+        export const Visibility = {
+            Public: "public",
+            Unlisted: "unlisted",
+            Followers: "followers",
+        } as const;
+        export type Visibility = (typeof Visibility)[keyof typeof Visibility];
     }
 }

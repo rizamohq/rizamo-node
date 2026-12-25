@@ -13,5 +13,6 @@ export const Network = {
     Bluesky: "bluesky",
     Telegram: "telegram",
     Discord: "discord",
+    Mastodon: "mastodon",
 } as const;
 export type Network = (typeof Network)[keyof typeof Network];

@@ -10,6 +10,7 @@ describe("ConnectClient", () => {
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
+            id: "cs_01m9f2k7w4c1qbn8x3t5vpz6hd",
             url: "https://app.rizamo.com/api/connect/link/team_01m3z8q2e0f5w1bq6h0yvj0x2a/Zp4Kq8WmT2xLr7Nb",
             expiresAt: "2026-11-04T11:12:31Z",
             profile: { id: "prof_01m40k9k80fxd8cvng8derm7g9", name: "Café Lumen" },
@@ -21,6 +22,8 @@ describe("ConnectClient", () => {
             network: "facebook",
             profileId: "prof_01m40k9k80fxd8cvng8derm7g9",
             redirectUrl: "https://example.com/rizamo/connected",
+            expiresInMinutes: 10080,
+            brandColor: "1D4ED8",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -126,6 +129,236 @@ describe("ConnectClient", () => {
         await expect(async () => {
             return await client.connect.link({
                 network: "facebook",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
+    test("cancelLink (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { id: "cs_01m9f2k7w4c1qbn8x3t5vpz6hd" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/cs_01m9f2k7w4c1qbn8x3t5vpz6hd")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.connect.cancelLink({
+            id: "cs_01m9f2k7w4c1qbn8x3t5vpz6hd",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("cancelLink (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("cancelLink (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("cancelLink (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("cancelLink (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("cancelLink (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("cancelLink (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ContentTooLargeError);
+    });
+
+    test("cancelLink (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(415)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.UnsupportedMediaTypeError);
+    });
+
+    test("cancelLink (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("cancelLink (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("cancelLink (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .delete("/connect/links/id")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connect.cancelLink({
+                id: "id",
             });
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });

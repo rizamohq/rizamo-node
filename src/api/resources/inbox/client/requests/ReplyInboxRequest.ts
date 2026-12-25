@@ -10,9 +10,13 @@
 export interface ReplyInboxRequest {
     /** The thread's id (`thr_`). */
     id: string;
-    /** The reply, as the account sends it. */
-    text: string;
-    /** Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it. */
+    /** The reply, as the account sends it. Required without `mediaIds`. */
+    text?: string;
+    /** Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere. */
+    mediaIds?: string[];
+    /** The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment. */
+    replyTo?: string;
+    /** Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it. */
     mention?: string;
     /** A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent. */
     retryOf?: string;

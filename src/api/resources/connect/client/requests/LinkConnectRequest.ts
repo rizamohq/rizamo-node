@@ -7,11 +7,13 @@ import type * as Rizamo from "../../../../index.js";
  *     {
  *         network: "facebook",
  *         profileId: "prof_01m40k9k80fxd8cvng8derm7g9",
- *         redirectUrl: "https://example.com/rizamo/connected"
+ *         redirectUrl: "https://example.com/rizamo/connected",
+ *         expiresInMinutes: 10080,
+ *         brandColor: "1D4ED8"
  *     }
  */
 export interface LinkConnectRequest {
-    /** Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on. */
+    /** Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on. */
     network: Rizamo.LinkConnectRequestNetwork;
     /** The profile (`prof_`) new accounts go to. Required unless `connectionId` is given. */
     profileId?: string;
@@ -19,4 +21,16 @@ export interface LinkConnectRequest {
     redirectUrl?: string;
     /** Log in again for this login (`Account.connectionId`), to renew it. */
     connectionId?: string;
+    /** How long the link opens, in minutes: 30 when left out, up to 10080 (7 days), for a link sent by email. Whoever opens it first and finishes connecting uses it. Once opened, the person has 30 minutes to log in and as many to pick, however long the link lasts. */
+    expiresInMinutes?: number;
+    /** With `mastodon` only: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its server. */
+    server?: string;
+    /** The name this link's pages show, instead of the team's brand (`PATCH /branding`): for a client of yours, say. Needed when the team has no brand and you give a logo or colour. */
+    brandName?: string;
+    /** This link's button colour, `#rrggbb` (`%23` in an address for `#`, or without it). */
+    brandColor?: string;
+    /** This link's logo, copied now from a public https address, as the brand's: PNG, JPEG or WebP, up to 1 MB, 64 to 2048 pixels a side. */
+    brandLogoUrl?: string;
+    /** false skips the welcome screen on this link: the person goes straight to the network. It shows by default once the team or this link has a brand. */
+    welcome?: Rizamo.LinkConnectRequestWelcome;
 }

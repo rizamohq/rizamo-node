@@ -23,7 +23,7 @@ export class ConnectClient {
     }
 
     /**
-     * A link to send a person to within 30 minutes: it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+     * A link to send a person to within 30 minutes, or the `expiresInMinutes` you give (up to 7 days, for a link sent by email): it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
      *
      * A login that reaches one new account the key may add connects it at once; one that reaches several (Pages, YouTube channels, Google Business Profile locations), or an account already in the team, shows the person a page to pick them, with only new accounts ticked. An account already in the team in a profile the key does not reach is never added. With `connectionId`, only that login's accounts are renewed.
      *
@@ -32,6 +32,10 @@ export class ConnectClient {
      * Accounts are billed as in the web app: the first 2 free. On the free plan the rest arrive `awaiting_payment` until an owner starts a plan. On a paid plan they are charged at once to the card on file: your call is the consent. A charge that needs the card holder, or more accounts than the owner lets the API add this period, leaves them `awaiting_payment` until an owner pays in the web app. The person connecting never sees prices.
      *
      * With `connectionId`, the person logs in again for that login's accounts (an expired login): only accounts already in the team are updated, and `network` must be the login's.
+     *
+     * A link is for the one person it is sent to: whoever opens it first and finishes connecting uses it, adding their accounts to the profile, so a link that lasts days is best sent where only they read it. Once opened, they have 30 minutes to log in and as many to pick, however long the link lasts. Cancel an unused link with `DELETE /connect/links/{id}`; deleting the key that made it stops it too.
+     *
+     * With a brand (the team's, `PATCH /branding`, or this link's `brandName`), the person first sees a welcome screen with it for 1 second, then the network's login; the pages after show it too. `welcome=false` skips the welcome screen.
      *
      * @param {Rizamo.LinkConnectRequest} request
      * @param {ConnectClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -50,7 +54,9 @@ export class ConnectClient {
      *     await client.connect.link({
      *         network: "facebook",
      *         profileId: "prof_01m40k9k80fxd8cvng8derm7g9",
-     *         redirectUrl: "https://example.com/rizamo/connected"
+     *         redirectUrl: "https://example.com/rizamo/connected",
+     *         expiresInMinutes: 10080,
+     *         brandColor: "1D4ED8"
      *     })
      */
     public link(
@@ -64,11 +70,28 @@ export class ConnectClient {
         request: Rizamo.LinkConnectRequest,
         requestOptions?: ConnectClient.RequestOptions,
     ): Promise<core.WithRawResponse<Rizamo.ConnectLink>> {
-        const { network, profileId, redirectUrl, connectionId } = request;
+        const {
+            network,
+            profileId,
+            redirectUrl,
+            connectionId,
+            expiresInMinutes,
+            server,
+            brandName,
+            brandColor,
+            brandLogoUrl,
+            welcome,
+        } = request;
         const _queryParams: Record<string, unknown> = {
             profileId,
             redirectUrl,
             connectionId,
+            expiresInMinutes,
+            server,
+            brandName,
+            brandColor,
+            brandLogoUrl,
+            welcome: welcome != null ? welcome : undefined,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -129,5 +152,107 @@ export class ConnectClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/connect/{network}");
+    }
+
+    /**
+     * It stops opening at once, and an attempt someone started with it stops too: they are told to ask for a new link. A link that connected accounts already is refused (409): it is used, and opens no more. Any key or person who may make a link for its profile may cancel it. An expired link is cancelled as an unused one.
+     *
+     * @param {Rizamo.CancelLinkConnectRequest} request
+     * @param {ConnectClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.ContentTooLargeError}
+     * @throws {@link Rizamo.UnsupportedMediaTypeError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.connect.cancelLink({
+     *         id: "cs_01m9f2k7w4c1qbn8x3t5vpz6hd"
+     *     })
+     */
+    public cancelLink(
+        request: Rizamo.CancelLinkConnectRequest,
+        requestOptions?: ConnectClient.RequestOptions,
+    ): core.HttpResponsePromise<Rizamo.CancelLinkConnectResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__cancelLink(request, requestOptions));
+    }
+
+    private async __cancelLink(
+        request: Rizamo.CancelLinkConnectRequest,
+        requestOptions?: ConnectClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.CancelLinkConnectResponse>> {
+        const { id } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `connect/links/${core.url.encodePathParam(id, errors.RizamoError)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.CancelLinkConnectResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 413:
+                    throw new Rizamo.ContentTooLargeError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 415:
+                    throw new Rizamo.UnsupportedMediaTypeError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/connect/links/{id}");
     }
 }

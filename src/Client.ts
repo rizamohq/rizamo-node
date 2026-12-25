@@ -3,6 +3,7 @@
 import { AccountsClient } from "./api/resources/accounts/client/Client.js";
 import { AnalyticsClient } from "./api/resources/analytics/client/Client.js";
 import { BillingClient } from "./api/resources/billing/client/Client.js";
+import { BrandingClient } from "./api/resources/branding/client/Client.js";
 import { CommentAutomationsClient } from "./api/resources/commentAutomations/client/Client.js";
 import { ConnectClient } from "./api/resources/connect/client/Client.js";
 import { EventsClient } from "./api/resources/events/client/Client.js";
@@ -32,6 +33,7 @@ export class RizamoClient {
     protected _profiles: ProfilesClient | undefined;
     protected _accounts: AccountsClient | undefined;
     protected _connect: ConnectClient | undefined;
+    protected _branding: BrandingClient | undefined;
     protected _fields: FieldsClient | undefined;
     protected _posts: PostsClient | undefined;
     protected _networkPosts: NetworkPostsClient | undefined;
@@ -61,6 +63,10 @@ export class RizamoClient {
 
     public get connect(): ConnectClient {
         return (this._connect ??= new ConnectClient(this._options));
+    }
+
+    public get branding(): BrandingClient {
+        return (this._branding ??= new BrandingClient(this._options));
     }
 
     public get fields(): FieldsClient {

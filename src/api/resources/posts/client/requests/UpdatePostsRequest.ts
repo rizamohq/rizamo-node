@@ -65,7 +65,7 @@ export namespace UpdatePostsRequest {
             accountId: string;
             /** Left out, it follows the media: one video is a reel or video, several images a carousel, otherwise a feed post. */
             format?: Rizamo.PostFormat | undefined;
-            /** Its own text instead of the post's. */
+            /** Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. */
             text?: (string | null) | undefined;
             /** Its own media (`med_`) instead of the post's. */
             mediaIds?: (string[] | null) | undefined;

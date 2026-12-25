@@ -1223,6 +1223,642 @@ export class AccountsClient {
     }
 
     /**
+     * Hashtags TikTok suggests for a keyword, up to 10: an exact match first, then by how many posts carry them. For TikTok accounts. The same keyword and language answer the same list for a day, and searches beyond Rizamo's limits on TikTok answer 429 with when to try again. Put the ones you pick in the post's text.
+     *
+     * @param {Rizamo.SuggestHashtagsAccountsRequest} request
+     * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.NotImplementedError}
+     * @throws {@link Rizamo.BadGatewayError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.accounts.suggestHashtags({
+     *         id: "acc_01m43kdrr0ebxa6wpz9f3zmaqa",
+     *         keyword: "summer"
+     *     })
+     */
+    public suggestHashtags(
+        request: Rizamo.SuggestHashtagsAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): core.HttpResponsePromise<Rizamo.SuggestHashtagsAccountsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__suggestHashtags(request, requestOptions));
+    }
+
+    private async __suggestHashtags(
+        request: Rizamo.SuggestHashtagsAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.SuggestHashtagsAccountsResponse>> {
+        const { id, keyword, language } = request;
+        const _queryParams: Record<string, unknown> = {
+            keyword,
+            language: language != null ? language : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `accounts/${core.url.encodePathParam(id, errors.RizamoError)}/hashtags`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Rizamo.SuggestHashtagsAccountsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 501:
+                    throw new Rizamo.NotImplementedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 502:
+                    throw new Rizamo.BadGatewayError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/accounts/{id}/hashtags");
+    }
+
+    /**
+     * Public posts on the account's network that match `q`, by anyone, read from the network now: Rizamo keeps no copy. For Bluesky accounts. The search runs as the account, so people it blocks, or who block it, are left out, as are posts Bluesky labels as adult. A page can hold fewer posts than `limit`: only a null `nextCursor` ends the search. Searches beyond Rizamo's limits on Bluesky answer 429 with when to try again. For the team's own posts, list its posts on the networks.
+     *
+     * @param {Rizamo.SearchPostsAccountsRequest} request
+     * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.NotImplementedError}
+     * @throws {@link Rizamo.BadGatewayError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.accounts.searchPosts({
+     *         id: "acc_01m8w2n5v4t7ybq9d3x6hk1rjp",
+     *         q: "pastel de nata",
+     *         since: "2026-10-01T00:00:00Z"
+     *     })
+     */
+    public async searchPosts(
+        request: Rizamo.SearchPostsAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): Promise<core.Page<Rizamo.FoundPost, Rizamo.SearchPostsAccountsResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Rizamo.SearchPostsAccountsRequest,
+            ): Promise<core.WithRawResponse<Rizamo.SearchPostsAccountsResponse>> => {
+                const { id, q, sort, since, cursor, limit } = request;
+                const _queryParams: Record<string, unknown> = {
+                    q,
+                    sort: sort != null ? sort : undefined,
+                    since: since != null ? since : undefined,
+                    cursor,
+                    limit,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.RizamoEnvironment.Production,
+                        `accounts/${core.url.encodePathParam(id, errors.RizamoError)}/search`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Rizamo.SearchPostsAccountsResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Rizamo.BadRequestError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 401:
+                            throw new Rizamo.UnauthorizedError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 403:
+                            throw new Rizamo.ForbiddenError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new Rizamo.NotFoundError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 409:
+                            throw new Rizamo.ConflictError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new Rizamo.UnprocessableEntityError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 429:
+                            throw new Rizamo.TooManyRequestsError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 500:
+                            throw new Rizamo.InternalServerError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 501:
+                            throw new Rizamo.NotImplementedError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 502:
+                            throw new Rizamo.BadGatewayError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        case 503:
+                            throw new Rizamo.ServiceUnavailableError(
+                                _response.error.body as Rizamo.Error_,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.RizamoError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/accounts/{id}/search");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Rizamo.FoundPost, Rizamo.SearchPostsAccountsResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.items ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+        });
+    }
+
+    /**
+     * Facebook Pages whose names match `q`, by anyone, verified ones first. Facebook leaves out Pages limited by age, such as a beer brand's: read those by their username. For Facebook accounts: Instagram has no search by name for apps. The same words answer the same list for an hour, and searches beyond Rizamo's limits on Meta answer 429 with when to try again. Read one with Get another account.
+     *
+     * @param {Rizamo.SearchAccountsAccountsRequest} request
+     * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.NotImplementedError}
+     * @throws {@link Rizamo.BadGatewayError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.accounts.searchAccounts({
+     *         id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+     *         q: "Pastelaria Aurora"
+     *     })
+     */
+    public searchAccounts(
+        request: Rizamo.SearchAccountsAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): core.HttpResponsePromise<Rizamo.SearchAccountsAccountsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__searchAccounts(request, requestOptions));
+    }
+
+    private async __searchAccounts(
+        request: Rizamo.SearchAccountsAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.SearchAccountsAccountsResponse>> {
+        const { id, q, limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            q,
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `accounts/${core.url.encodePathParam(id, errors.RizamoError)}/public-accounts`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Rizamo.SearchAccountsAccountsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 501:
+                    throw new Rizamo.NotImplementedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 502:
+                    throw new Rizamo.BadGatewayError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/accounts/{id}/public-accounts",
+        );
+    }
+
+    /**
+     * An account the team does not manage, as its network shows it to anyone: followers, description and latest posts with their public numbers. For Facebook accounts, any public Page; for Instagram accounts connected through Facebook Login, any business or creator account by its exact username. Reach, saves and audience are never public. An answer is kept for an hour, and lookups beyond Rizamo's limits on Meta answer 429 with when to try again.
+     *
+     * @param {Rizamo.PublicAccountAccountsRequest} request
+     * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.NotImplementedError}
+     * @throws {@link Rizamo.BadGatewayError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.accounts.publicAccount({
+     *         id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+     *         handle: "pastelaria.aurora"
+     *     })
+     */
+    public publicAccount(
+        request: Rizamo.PublicAccountAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): core.HttpResponsePromise<Rizamo.PublicAccount> {
+        return core.HttpResponsePromise.fromPromise(this.__publicAccount(request, requestOptions));
+    }
+
+    private async __publicAccount(
+        request: Rizamo.PublicAccountAccountsRequest,
+        requestOptions?: AccountsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.PublicAccount>> {
+        const { id, handle, limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `accounts/${core.url.encodePathParam(id, errors.RizamoError)}/public-accounts/${core.url.encodePathParam(handle, errors.RizamoError)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.PublicAccount, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 501:
+                    throw new Rizamo.NotImplementedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 502:
+                    throw new Rizamo.BadGatewayError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/accounts/{id}/public-accounts/{handle}",
+        );
+    }
+
+    /**
+     * Public posts on X that match `q`, by anyone, from the last 7 days, read from X now: Rizamo keeps no copy. Each post found is billed to the team's balance as a post read, $0.006, and with `authors` each author as a user read, $0.012, both once a UTC day: 10 posts cost $0.06, or up to $0.18 with their authors. A search is refused (400) before it reaches X when the balance does not cover the most it may cost. Whether the account's own reads are on (`x.reads`) makes no difference. Owners and editors may, and API keys and agents with `accounts:write`. Past X's limit for the account, or Rizamo's reads for the day, it answers 429.
+     *
+     * @param {Rizamo.SearchXAccountsRequest} request
+     * @param {AccountsClient.IdempotentRequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Rizamo.BadRequestError}
+     * @throws {@link Rizamo.UnauthorizedError}
+     * @throws {@link Rizamo.ForbiddenError}
+     * @throws {@link Rizamo.NotFoundError}
+     * @throws {@link Rizamo.ConflictError}
+     * @throws {@link Rizamo.ContentTooLargeError}
+     * @throws {@link Rizamo.UnsupportedMediaTypeError}
+     * @throws {@link Rizamo.UnprocessableEntityError}
+     * @throws {@link Rizamo.TooManyRequestsError}
+     * @throws {@link Rizamo.InternalServerError}
+     * @throws {@link Rizamo.NotImplementedError}
+     * @throws {@link Rizamo.BadGatewayError}
+     * @throws {@link Rizamo.ServiceUnavailableError}
+     * @throws {@link errors.RizamoError}
+     * @throws {@link errors.RizamoTimeoutError}
+     *
+     * @example
+     *     await client.accounts.searchX({
+     *         id: "acc_01m87g3y40f2kq8vd5x6tn1hzr",
+     *         q: "\"pastel de nata\" -is:reply",
+     *         sort: "latest",
+     *         authors: true,
+     *         limit: 10
+     *     })
+     */
+    public searchX(
+        request: Rizamo.SearchXAccountsRequest,
+        requestOptions?: AccountsClient.IdempotentRequestOptions,
+    ): core.HttpResponsePromise<Rizamo.SearchXAccountsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__searchX(request, requestOptions));
+    }
+
+    private async __searchX(
+        request: Rizamo.SearchXAccountsRequest,
+        requestOptions?: AccountsClient.IdempotentRequestOptions,
+    ): Promise<core.WithRawResponse<Rizamo.SearchXAccountsResponse>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": requestOptions?.idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.RizamoEnvironment.Production,
+                `accounts/${core.url.encodePathParam(id, errors.RizamoError)}/x/search`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Rizamo.SearchXAccountsResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Rizamo.BadRequestError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 401:
+                    throw new Rizamo.UnauthorizedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 403:
+                    throw new Rizamo.ForbiddenError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 404:
+                    throw new Rizamo.NotFoundError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 409:
+                    throw new Rizamo.ConflictError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 413:
+                    throw new Rizamo.ContentTooLargeError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 415:
+                    throw new Rizamo.UnsupportedMediaTypeError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Rizamo.UnprocessableEntityError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Rizamo.TooManyRequestsError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 500:
+                    throw new Rizamo.InternalServerError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 501:
+                    throw new Rizamo.NotImplementedError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 502:
+                    throw new Rizamo.BadGatewayError(_response.error.body as Rizamo.Error_, _response.rawResponse);
+                case 503:
+                    throw new Rizamo.ServiceUnavailableError(
+                        _response.error.body as Rizamo.Error_,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.RizamoError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/accounts/{id}/x/search");
+    }
+
+    /**
      * Turns an X account's reads, replies or mentions on or off (`x.reads`, `x.replies` and `x.mentions` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Mentions turned on: within a minute, X starts sending each new post by someone else that @mentions the account, which comes into the inbox as a mention, and each repost of one, billed and not shown; mentions written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, replies (422 `capability_missing`) for an account whose login did not allow managing replies, and mentions (422 `capability_missing`) for one whose login did not allow posting, which a new login fixes.
      *
      * @param {Rizamo.UpdateXAccountsRequest} request

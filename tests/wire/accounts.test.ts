@@ -36,6 +36,7 @@ describe("AccountsClient", () => {
                         "music",
                     ],
                     formats: ["feed", "carousel", "reel", "story"],
+                    textLimit: null,
                     messagesOff: false,
                     mentionsNeedLogin: false,
                     x: null,
@@ -56,6 +57,7 @@ describe("AccountsClient", () => {
                     reconnectBy: null,
                     capabilities: ["publish", "delete_posts", "edit_posts", "comments", "messages", "analytics"],
                     formats: ["feed", "reel", "story"],
+                    textLimit: null,
                     messagesOff: false,
                     mentionsNeedLogin: false,
                     x: null,
@@ -76,6 +78,7 @@ describe("AccountsClient", () => {
                     reconnectBy: "2027-06-04T10:00:00Z",
                     capabilities: ["publish", "comments", "analytics", "music"],
                     formats: ["video", "photo"],
+                    textLimit: null,
                     messagesOff: false,
                     mentionsNeedLogin: false,
                     x: null,
@@ -96,6 +99,7 @@ describe("AccountsClient", () => {
                     reconnectBy: "2027-01-28T10:00:00Z",
                     capabilities: ["publish", "delete_posts", "comments", "analytics"],
                     formats: ["feed", "carousel"],
+                    textLimit: null,
                     messagesOff: false,
                     mentionsNeedLogin: false,
                     x: null,
@@ -234,6 +238,7 @@ describe("AccountsClient", () => {
                 "music",
             ],
             formats: ["feed", "carousel", "reel", "story"],
+            textLimit: null,
             messagesOff: false,
             mentionsNeedLogin: false,
             x: null,
@@ -565,6 +570,7 @@ describe("AccountsClient", () => {
                 "music",
             ],
             formats: ["feed", "carousel", "reel", "story"],
+            textLimit: null,
             messagesOff: false,
             mentionsNeedLogin: false,
             x: null,
@@ -2290,6 +2296,1122 @@ describe("AccountsClient", () => {
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });
 
+    test("suggestHashtags (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            items: [
+                { name: "summer", posts: 65296335 },
+                { name: "summertime", posts: 4787632 },
+                { name: "summeroutfit", posts: 2245117 },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m43kdrr0ebxa6wpz9f3zmaqa/hashtags")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.suggestHashtags({
+            id: "acc_01m43kdrr0ebxa6wpz9f3zmaqa",
+            keyword: "summer",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("suggestHashtags (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("suggestHashtags (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("suggestHashtags (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("suggestHashtags (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("suggestHashtags (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("suggestHashtags (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnprocessableEntityError);
+    });
+
+    test("suggestHashtags (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("suggestHashtags (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("suggestHashtags (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("suggestHashtags (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("suggestHashtags (12)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/hashtags")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.suggestHashtags({
+                id: "id",
+                keyword: "x",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
+    test("searchPosts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    networkId: "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3m2k7q4xw2s2a",
+                    url: "https://bsky.app/profile/did:plc:ewvi7nxzyoun6zhxrhs64oiz/post/3m2k7q4xw2s2a",
+                    text: "Best pastel de nata in Lisbon right now? I have two days and no plans.",
+                    author: { name: "Inês Duarte", handle: "@ines.example.com" },
+                    publishedAt: "2026-10-04T10:12:41Z",
+                    isReply: false,
+                    media: null,
+                    metrics: { likes: 41, comments: 23, reposts: 6, quotes: 1, saves: 3 },
+                },
+            ],
+            nextCursor: "eyJzIjpbMTc5Nzk0NzQ3MzAwMF19",
+        };
+
+        server
+            .mockEndpoint({ once: false })
+            .get("/accounts/acc_01m8w2n5v4t7ybq9d3x6hk1rjp/search")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const expected = rawResponseBody;
+        const page = await client.accounts.searchPosts({
+            id: "acc_01m8w2n5v4t7ybq9d3x6hk1rjp",
+            q: "pastel de nata",
+            since: "2026-10-01T00:00:00Z",
+        });
+
+        expect(expected.items).toEqual(page.data);
+        expect(page.hasNextPage()).toBe(true);
+        const nextPage = await page.getNextPage();
+        expect(expected.items).toEqual(nextPage.data);
+    });
+
+    test("searchPosts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("searchPosts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("searchPosts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("searchPosts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("searchPosts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("searchPosts (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnprocessableEntityError);
+    });
+
+    test("searchPosts (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("searchPosts (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("searchPosts (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("searchPosts (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("searchPosts (12)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/search")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchPosts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
+    test("searchAccounts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    networkId: "104512345678901",
+                    name: "Pastelaria Aurora",
+                    url: "https://www.facebook.com/104512345678901",
+                    verified: true,
+                },
+                {
+                    networkId: "118234567890123",
+                    name: "Aurora Pastelaria e Café",
+                    url: "https://www.facebook.com/118234567890123",
+                    verified: false,
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m42vcqc0e15apwrdjth3v2q5/public-accounts")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.searchAccounts({
+            id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+            q: "Pastelaria Aurora",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("searchAccounts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("searchAccounts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("searchAccounts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("searchAccounts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("searchAccounts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("searchAccounts (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.UnprocessableEntityError);
+    });
+
+    test("searchAccounts (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("searchAccounts (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("searchAccounts (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("searchAccounts (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("searchAccounts (12)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.searchAccounts({
+                id: "id",
+                q: "x",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
+    test("publicAccount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            network: "facebook",
+            networkId: "104512345678901",
+            handle: "pastelaria.aurora",
+            name: "Pastelaria Aurora",
+            url: "https://www.facebook.com/pastelaria.aurora",
+            about: "Pastries baked every morning in Lisbon since 1962.",
+            category: "Bakery",
+            website: "https://aurora.example.com",
+            verified: true,
+            followers: 23410,
+            following: null,
+            postCount: null,
+            posts: [
+                {
+                    networkId: "104512345678901_1586029423552973",
+                    url: "https://www.facebook.com/pastelaria.aurora/posts/1586029423552973",
+                    text: "Bolo-rei is back. Order yours by Tuesday.",
+                    publishedAt: "2026-10-04T09:30:00Z",
+                    media: "image",
+                    metrics: { likes: 512, comments: 48, shares: 23 },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m42vcqc0e15apwrdjth3v2q5/public-accounts/pastelaria.aurora")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.publicAccount({
+            id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+            handle: "pastelaria.aurora",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("publicAccount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("publicAccount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("publicAccount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("publicAccount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("publicAccount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("publicAccount (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.UnprocessableEntityError);
+    });
+
+    test("publicAccount (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("publicAccount (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("publicAccount (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("publicAccount (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("publicAccount (12)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/public-accounts/handle")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.publicAccount({
+                id: "id",
+                handle: "handle",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
     test("updateX (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -2310,6 +3432,7 @@ describe("AccountsClient", () => {
             reconnectBy: null,
             capabilities: ["publish", "delete_posts", "analytics", "comments", "mentions"],
             formats: ["feed"],
+            textLimit: null,
             messagesOff: false,
             mentionsNeedLogin: false,
             x: { reads: true, replies: false, mentions: false },

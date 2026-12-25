@@ -1129,6 +1129,356 @@ await client.accounts.searchPlaces({
 </dl>
 </details>
 
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">suggestHashtags</a>({ ...params }) -> Rizamo.SuggestHashtagsAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Hashtags TikTok suggests for a keyword, up to 10: an exact match first, then by how many posts carry them. For TikTok accounts. The same keyword and language answer the same list for a day, and searches beyond Rizamo's limits on TikTok answer 429 with when to try again. Put the ones you pick in the post's text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.suggestHashtags({
+    id: "acc_01m43kdrr0ebxa6wpz9f3zmaqa",
+    keyword: "summer"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SuggestHashtagsAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchPosts</a>({ ...params }) -> core.Page&lt;Rizamo.FoundPost, Rizamo.SearchPostsAccountsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Public posts on the account's network that match `q`, by anyone, read from the network now: Rizamo keeps no copy. For Bluesky accounts. The search runs as the account, so people it blocks, or who block it, are left out, as are posts Bluesky labels as adult. A page can hold fewer posts than `limit`: only a null `nextCursor` ends the search. Searches beyond Rizamo's limits on Bluesky answer 429 with when to try again. For the team's own posts, list its posts on the networks.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.accounts.searchPosts({
+    id: "acc_01m8w2n5v4t7ybq9d3x6hk1rjp",
+    q: "pastel de nata",
+    since: "2026-10-01T00:00:00Z"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.accounts.searchPosts({
+    id: "acc_01m8w2n5v4t7ybq9d3x6hk1rjp",
+    q: "pastel de nata",
+    since: "2026-10-01T00:00:00Z"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SearchPostsAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchAccounts</a>({ ...params }) -> Rizamo.SearchAccountsAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Facebook Pages whose names match `q`, by anyone, verified ones first. Facebook leaves out Pages limited by age, such as a beer brand's: read those by their username. For Facebook accounts: Instagram has no search by name for apps. The same words answer the same list for an hour, and searches beyond Rizamo's limits on Meta answer 429 with when to try again. Read one with Get another account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.searchAccounts({
+    id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+    q: "Pastelaria Aurora"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SearchAccountsAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">publicAccount</a>({ ...params }) -> Rizamo.PublicAccount</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+An account the team does not manage, as its network shows it to anyone: followers, description and latest posts with their public numbers. For Facebook accounts, any public Page; for Instagram accounts connected through Facebook Login, any business or creator account by its exact username. Reach, saves and audience are never public. An answer is kept for an hour, and lookups beyond Rizamo's limits on Meta answer 429 with when to try again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.publicAccount({
+    id: "acc_01m42vcqc0e15apwrdjth3v2q5",
+    handle: "pastelaria.aurora"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.PublicAccountAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchX</a>({ ...params }) -> Rizamo.SearchXAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Public posts on X that match `q`, by anyone, from the last 7 days, read from X now: Rizamo keeps no copy. Each post found is billed to the team's balance as a post read, $0.006, and with `authors` each author as a user read, $0.012, both once a UTC day: 10 posts cost $0.06, or up to $0.18 with their authors. A search is refused (400) before it reaches X when the balance does not cover the most it may cost. Whether the account's own reads are on (`x.reads`) makes no difference. Owners and editors may, and API keys and agents with `accounts:write`. Past X's limit for the account, or Rizamo's reads for the day, it answers 429.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.searchX({
+    id: "acc_01m87g3y40f2kq8vd5x6tn1hzr",
+    q: "\"pastel de nata\" -is:reply",
+    sort: "latest",
+    authors: true,
+    limit: 10
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SearchXAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.IdempotentRequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">updateX</a>({ ...params }) -> Rizamo.Account</code></summary>
 <dl>
 <dd>
@@ -1273,7 +1623,7 @@ await client.accounts.removal({
 <dl>
 <dd>
 
-A link to send a person to within 30 minutes: it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+A link to send a person to within 30 minutes, or the `expiresInMinutes` you give (up to 7 days, for a link sent by email): it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
 A login that reaches one new account the key may add connects it at once; one that reaches several (Pages, YouTube channels, Google Business Profile locations), or an account already in the team, shows the person a page to pick them, with only new accounts ticked. An account already in the team in a profile the key does not reach is never added. With `connectionId`, only that login's accounts are renewed.
 
@@ -1282,6 +1632,10 @@ Back at `redirectUrl`, Rizamo adds `status` (connected or error), `network`, `pr
 Accounts are billed as in the web app: the first 2 free. On the free plan the rest arrive `awaiting_payment` until an owner starts a plan. On a paid plan they are charged at once to the card on file: your call is the consent. A charge that needs the card holder, or more accounts than the owner lets the API add this period, leaves them `awaiting_payment` until an owner pays in the web app. The person connecting never sees prices.
 
 With `connectionId`, the person logs in again for that login's accounts (an expired login): only accounts already in the team are updated, and `network` must be the login's.
+
+A link is for the one person it is sent to: whoever opens it first and finishes connecting uses it, adding their accounts to the profile, so a link that lasts days is best sent where only they read it. Once opened, they have 30 minutes to log in and as many to pick, however long the link lasts. Cancel an unused link with `DELETE /connect/links/{id}`; deleting the key that made it stops it too.
+
+With a brand (the team's, `PATCH /branding`, or this link's `brandName`), the person first sees a welcome screen with it for 1 second, then the network's login; the pages after show it too. `welcome=false` skips the welcome screen.
 </dd>
 </dl>
 </dd>
@@ -1299,7 +1653,9 @@ With `connectionId`, the person logs in again for that login's accounts (an expi
 await client.connect.link({
     network: "facebook",
     profileId: "prof_01m40k9k80fxd8cvng8derm7g9",
-    redirectUrl: "https://example.com/rizamo/connected"
+    redirectUrl: "https://example.com/rizamo/connected",
+    expiresInMinutes: 10080,
+    brandColor: "1D4ED8"
 });
 
 ```
@@ -1325,6 +1681,256 @@ await client.connect.link({
 <dd>
 
 **requestOptions:** `ConnectClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connect.<a href="/src/api/resources/connect/client/Client.ts">cancelLink</a>({ ...params }) -> Rizamo.CancelLinkConnectResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+It stops opening at once, and an attempt someone started with it stops too: they are told to ask for a new link. A link that connected accounts already is refused (409): it is used, and opens no more. Any key or person who may make a link for its profile may cancel it. An expired link is cancelled as an unused one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connect.cancelLink({
+    id: "cs_01m9f2k7w4c1qbn8x3t5vpz6hd"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.CancelLinkConnectRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Branding
+<details><summary><code>client.branding.<a href="/src/api/resources/branding/client/Client.ts">get</a>() -> Rizamo.Branding | null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The name, logo and colour your links' pages show, or null when the team has none: then they show Rizamo's.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.branding.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrandingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.branding.<a href="/src/api/resources/branding/client/Client.ts">delete</a>() -> Rizamo.DeleteBrandingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your links' pages show Rizamo's again, and the welcome screen goes, except on links that set a name of their own (`brandName`). Removing none is fine.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.branding.delete();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrandingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.branding.<a href="/src/api/resources/branding/client/Client.ts">update</a>({ ...params }) -> Rizamo.Branding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your name, logo and colour on every page a connect link's person sees: a welcome screen for 1 second before the network's login ("Acme wants to connect to your Instagram"), the page to pick accounts, the result and error pages, and the browser tab. No Rizamo mark shows on them. A link can set its own name, logo and colour (`GET /connect/{network}`), each over these.
+
+Fields left out stay as they are; null clears one. The first time, `name` is needed.
+
+Still not yours: the address (Rizamo's), the network's own login screen, which names the app it trusts, and the bots Telegram and Discord add.
+
+Any key or person who may connect accounts for the whole team may set it; a key or person limited to some profiles may not, since every link of the team shows it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.branding.update({
+    name: "Acme Social",
+    color: "#1D4ED8",
+    privacyUrl: "https://acme.example/privacy",
+    logoUrl: "https://acme.example/logo.png"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.UpdateBrandingRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrandingClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3814,7 +4420,7 @@ await client.inbox.hideComment({
 <dl>
 <dd>
 
-Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages, where the like is the Page's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>
@@ -3850,6 +4456,73 @@ await client.inbox.likeComment({
 <dd>
 
 **request:** `Rizamo.LikeCommentInboxRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InboxClient.IdempotentRequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inbox.<a href="/src/api/resources/inbox/client/Client.ts">editReply</a>({ ...params }) -> Rizamo.Message</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes the text of a Facebook Page's own reply to a comment, on Facebook, then records it on the message. `text` replaces the whole text. When the reply tags someone, their name must stay in it, as the thread shows it, and the tag stays with it; a text without the name is refused. Other networks, private messages and other people's comments are refused. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inbox.editReply({
+    id: "thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+    messageId: "msg_01m4e3wc00ecj9ez6jrr2c6eaj",
+    text: "Yes, oat milk is free on Fridays!"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.EditReplyInboxRequest` 
     
 </dd>
 </dl>

@@ -1,6 +1,6 @@
 {
     "name": "rizamo",
-    "version": "1.36.0",
+    "version": "1.37.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -55,6 +55,17 @@
                 "default": "./dist/cjs/api/resources/connect/exports.js"
             },
             "default": "./dist/cjs/api/resources/connect/exports.js"
+        },
+        "./branding": {
+            "import": {
+                "types": "./dist/esm/api/resources/branding/exports.d.mts",
+                "default": "./dist/esm/api/resources/branding/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/branding/exports.d.ts",
+                "default": "./dist/cjs/api/resources/branding/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/branding/exports.js"
         },
         "./fields": {
             "import": {
