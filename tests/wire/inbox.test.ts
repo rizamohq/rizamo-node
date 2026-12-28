@@ -337,6 +337,7 @@ describe("InboxClient", () => {
                     hidden: false,
                     liked: null,
                     first: true,
+                    replyTo: null,
                     privateReplyTo: null,
                 },
             ],
@@ -1005,6 +1006,7 @@ describe("InboxClient", () => {
             hidden: true,
             liked: null,
             first: true,
+            replyTo: null,
             privateReplyTo: null,
         };
 

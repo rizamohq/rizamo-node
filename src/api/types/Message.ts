@@ -24,6 +24,8 @@ export interface Message {
     liked: boolean | null;
     /** Comments: the thread's first comment, which started it. Deleting it deletes the thread, and it is the only one Threads hides (with the replies under it). False for the replies, and for every message; false for all of a thread whose first comment Rizamo never read. */
     first: boolean;
+    /** The id of the message in this thread it answers: for a reply in a comment thread, the comment it is under, the first or another; for the account's reply to a mention or a review, that mention or review. Null for the first comment and for private messages, and when that message was deleted or Rizamo does not have it. */
+    replyTo: string | null;
     /** A private reply (sent with `Reply privately to a comment`, or by a comment automation): the comment thread whose first comment it answers. Null for every other message. */
     privateReplyTo: string | null;
 }
