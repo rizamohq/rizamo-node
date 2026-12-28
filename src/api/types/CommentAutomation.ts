@@ -171,9 +171,13 @@ export namespace CommentAutomation {
         followGate: Stats.FollowGate | null;
         /** Null when the automation does not ask people to tap first and never had runs that did. */
         tapFirst: Stats.TapFirst | null;
-        /** Messages the account sent through automations in the last 24 hours, against the daily cap. */
+        /** Private replies to comments the account sent through automations in the last 60 minutes, against `hourlyCap`. */
+        sentThisHour: number;
+        /** Private replies to comments an account sends through automations in any 60 minutes at most; more wait for room, within Meta's 7 days. Messages to people who wrote to the account or tapped a button do not count and never wait for it. */
+        hourlyCap: number;
+        /** Messages the account sent through automations in the last 24 hours, of every kind. */
         sentToday: number;
-        /** Messages an account sends through automations in 24 hours at most; more wait for room, within Meta's 7 days. */
+        /** What `hourlyCap` adds up to in 24 hours. There is no limit a day of its own since 2026-12-28: read `hourlyCap`. */
         dailyCap: number;
     }
 
@@ -182,19 +186,20 @@ export namespace CommentAutomation {
 
         export namespace Failures {
             export interface Item {
-                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
+                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. opted_out: they answered an automated message with STOP, so automations send them nothing until they write START or a direct message with a keyword. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
                 reason: Item.Reason;
                 count: number;
             }
 
             export namespace Item {
-                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
+                /** already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. opted_out: they answered an automated message with STOP, so automations send them nothing until they write START or a direct message with a keyword. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days. */
                 export const Reason = {
                     AlreadySent: "already_sent",
                     TooOld: "too_old",
                     Refused: "refused",
                     Unclear: "unclear",
                     Expired: "expired",
+                    OptedOut: "opted_out",
                 } as const;
                 export type Reason = (typeof Reason)[keyof typeof Reason];
             }
