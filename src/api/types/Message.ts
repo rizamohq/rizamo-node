@@ -20,7 +20,7 @@ export interface Message {
     deliveryError: string | null;
     /** Comments: hidden on the network, from Rizamo (`Hide a comment`) or the network's own app, as Rizamo last read it. Others no longer see it; the person who wrote it may. Always false for messages. */
     hidden: boolean;
-    /** Comments on Facebook, TikTok, LinkedIn Pages and Telegram: whether the account likes it (`Like a comment`). Null elsewhere, where Rizamo does not like comments. */
+    /** Comments on Facebook, TikTok, LinkedIn Pages, Telegram and Mastodon (a favourite): whether the account likes it (`Like a comment`). Null elsewhere, where Rizamo does not like comments. */
     liked: boolean | null;
     /** Comments: the thread's first comment, which started it. Deleting it deletes the thread, and it is the only one Threads hides (with the replies under it). False for the replies, and for every message; false for all of a thread whose first comment Rizamo never read. */
     first: boolean;
