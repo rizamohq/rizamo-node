@@ -214,7 +214,7 @@ export namespace TargetOptions {
         linkAttachment?: string | undefined;
         /** Text posts (no image or video) without a link card: a poll. Threads decides when it ends. */
         poll?: Threads.Poll | undefined;
-        /** The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post. */
+        /** The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post. Threads refuses a video whose text's first hashtag is not its topic: it then goes out without the topic, and its target's `error` says so. */
         topicTag?: string | undefined;
         /** Who may reply: everyone (Threads' default), accounts_you_follow, mentioned_only, parent_post_author_only or followers_only. On a chain, every post of it. */
         replyControl?: Threads.ReplyControl | undefined;
