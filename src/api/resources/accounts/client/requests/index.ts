@@ -12,6 +12,7 @@ export type { SearchMusicAccountsRequest } from "./SearchMusicAccountsRequest.js
 export type { SearchPlacesAccountsRequest } from "./SearchPlacesAccountsRequest.js";
 export type { SearchPostsAccountsRequest } from "./SearchPostsAccountsRequest.js";
 export { SearchXAccountsRequest } from "./SearchXAccountsRequest.js";
+export type { SlackChannelsAccountsRequest } from "./SlackChannelsAccountsRequest.js";
 export type { SuggestHashtagsAccountsRequest } from "./SuggestHashtagsAccountsRequest.js";
 export type { TiktokCreatorInfoAccountsRequest } from "./TiktokCreatorInfoAccountsRequest.js";
 export type { UpdateAccountsRequest } from "./UpdateAccountsRequest.js";

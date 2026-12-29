@@ -1840,6 +1840,243 @@ describe("AccountsClient", () => {
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });
 
+    test("slackChannels (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            accountId: "acc_01m9k6r2v8d3tcp5x7y9mqz4wj",
+            items: [
+                { id: "C0800000001", name: "announcements", members: 42, joined: true },
+                { id: "C0800000002", name: "general", members: 42, joined: false },
+                { id: "C0800000003", name: "menu-ideas", members: 9, joined: false },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01m9k6r2v8d3tcp5x7y9mqz4wj/slack/channels")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.slackChannels({
+            id: "acc_01m9k6r2v8d3tcp5x7y9mqz4wj",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("slackChannels (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("slackChannels (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("slackChannels (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("slackChannels (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("slackChannels (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("slackChannels (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("slackChannels (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("slackChannels (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("slackChannels (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("slackChannels (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/slack/channels")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.slackChannels({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
     test("searchMusic (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });

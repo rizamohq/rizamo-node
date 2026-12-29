@@ -17,6 +17,7 @@ export interface TargetOptions {
     x?: TargetOptions.X | undefined;
     discord?: TargetOptions.Discord | undefined;
     mastodon?: TargetOptions.Mastodon | undefined;
+    slack?: TargetOptions.Slack | undefined;
 }
 
 export namespace TargetOptions {
@@ -547,5 +548,16 @@ export namespace TargetOptions {
             Followers: "followers",
         } as const;
         export type Visibility = (typeof Visibility)[keyof typeof Visibility];
+    }
+
+    export interface Slack {
+        /** Required: the channel the message goes to, by Slack's id (`C0123ABC456`) or its link from Slack (Copy link). GET /v1/accounts/{id}/slack/channels lists the public channels, for the person to choose; there is no default. A private channel is not listed: someone types `/invite @Rizamo` in it first, then its id or link works. */
+        channelId?: string | undefined;
+        /** Messages without files: the previews of the links in the text. Left out, the message has them; false leaves them out. */
+        linkPreview?: boolean | undefined;
+        /** The name the message shows, up to 80 characters. Left out: the workspace's name. */
+        username?: string | undefined;
+        /** The picture the message shows, by a link to an image. Left out: the workspace's icon. */
+        pictureUrl?: string | undefined;
     }
 }

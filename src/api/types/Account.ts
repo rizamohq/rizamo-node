@@ -57,6 +57,7 @@ export namespace Account {
         X: "x",
         Discord: "discord",
         Mastodon: "mastodon",
+        Slack: "slack",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
 

@@ -997,6 +997,71 @@ await client.accounts.discordChannels({
 </dl>
 </details>
 
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">slackChannels</a>({ ...params }) -> Rizamo.SlackChannels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The public channels of a Slack account's workspace, read from Slack now and never kept. Every message goes to one channel, named by `options.slack.channelId`. Rizamo joins a public channel the first time it posts there. A private channel is never listed: once someone types `/invite @Rizamo` in it, its id or link works as the channel.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.slackChannels({
+    id: "acc_01m9k6r2v8d3tcp5x7y9mqz4wj"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.SlackChannelsAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchMusic</a>({ ...params }) -> Rizamo.SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>

@@ -65,6 +65,8 @@ export * from "./PublicAccount.js";
 export * from "./PublicPost.js";
 export * from "./Queue.js";
 export * from "./QueueSlot.js";
+export * from "./SlackChannel.js";
+export * from "./SlackChannels.js";
 export * from "./TargetEdit.js";
 export * from "./TargetOptions.js";
 export * from "./Teammate.js";
