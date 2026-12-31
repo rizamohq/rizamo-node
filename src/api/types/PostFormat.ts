@@ -13,5 +13,6 @@ export const PostFormat = {
     Pin: "pin",
     Event: "event",
     Offer: "offer",
+    Article: "article",
 } as const;
 export type PostFormat = (typeof PostFormat)[keyof typeof PostFormat];

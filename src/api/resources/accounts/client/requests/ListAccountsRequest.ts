@@ -11,7 +11,7 @@ import type * as Rizamo from "../../../../index.js";
 export interface ListAccountsRequest {
     /** Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found. */
     profileId?: string;
-    /** connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again. */
+    /** Only the accounts in one state; left out, every account. connected: works, its login not about to end. expiring: works too, until `reconnectBy`. disconnected: needs a new login to publish. */
     status?: Rizamo.ListAccountsRequestStatus;
     /** How many to return. Left out: every account. */
     limit?: number;

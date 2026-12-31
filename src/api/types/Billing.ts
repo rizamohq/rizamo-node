@@ -50,7 +50,7 @@ export namespace Billing {
     export interface Price {
         /** What the billed accounts cost per period (month or year), in US dollars, before any discount and tax. */
         perPeriod: number;
-        /** What one more account adds per period, before any discount and tax. */
+        /** What one more account adds per period, before any discount and tax. The first charge, when it connects, is only for the rest of the period. */
         nextAccount: number;
         /** A discount the plan keeps, such as the FOUNDING code's 50%. */
         discountPercent: number | null;

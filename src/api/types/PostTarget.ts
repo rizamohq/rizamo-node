@@ -46,6 +46,7 @@ export namespace PostTarget {
         Pin: "pin",
         Event: "event",
         Offer: "offer",
+        Article: "article",
     } as const;
     export type Format = (typeof Format)[keyof typeof Format];
     /** pending: waiting for its time, or with `waiting`, for the team's balance (X). publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again. */

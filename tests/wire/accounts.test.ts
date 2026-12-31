@@ -2077,6 +2077,254 @@ describe("AccountsClient", () => {
         }).rejects.toThrow(Rizamo.ServiceUnavailableError);
     });
 
+    test("wordpressSite (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            accountId: "acc_01mdq4t8h2k6rbv9n3x5wyz7cf",
+            url: "https://cafelumen.example/",
+            name: "Café Lumen",
+            timeZone: "Europe/Lisbon",
+            categories: [
+                { id: 4, name: "Coffee", parentId: null, articles: 18 },
+                { id: 7, name: "Recipes", parentId: null, articles: 11 },
+                { id: 9, name: "Cold brew", parentId: 7, articles: 3 },
+            ],
+            authors: [
+                { id: 2, name: "Marta Reis" },
+                { id: 5, name: "Rizamo" },
+            ],
+            seo: "yoast",
+            user: { id: 5, name: "Rizamo", administrator: false },
+            can: { publish: true, upload: true, createCategories: true, writeForOthers: true },
+            more: { categories: false, authors: false },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/acc_01mdq4t8h2k6rbv9n3x5wyz7cf/wordpress/site")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.accounts.wordpressSite({
+            id: "acc_01mdq4t8h2k6rbv9n3x5wyz7cf",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("wordpressSite (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadRequestError);
+    });
+
+    test("wordpressSite (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.UnauthorizedError);
+    });
+
+    test("wordpressSite (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ForbiddenError);
+    });
+
+    test("wordpressSite (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotFoundError);
+    });
+
+    test("wordpressSite (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ConflictError);
+    });
+
+    test("wordpressSite (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.TooManyRequestsError);
+    });
+
+    test("wordpressSite (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.InternalServerError);
+    });
+
+    test("wordpressSite (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(501)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.NotImplementedError);
+    });
+
+    test("wordpressSite (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.BadGatewayError);
+    });
+
+    test("wordpressSite (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: { code: "invalid_request", message: "message" }, requestId: "requestId" };
+
+        server
+            .mockEndpoint()
+            .get("/accounts/id/wordpress/site")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.accounts.wordpressSite({
+                id: "id",
+            });
+        }).rejects.toThrow(Rizamo.ServiceUnavailableError);
+    });
+
     test("searchMusic (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new RizamoClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });

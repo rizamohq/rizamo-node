@@ -8,7 +8,7 @@ export interface Account {
     network: Rizamo.Network;
     handle: string;
     name: string;
-    /** connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again. */
+    /** connected: works. expiring: still works, until `reconnectBy`: reconnect before then. disconnected: the network revoked access; reconnect to publish again. */
     status: Account.Status;
     billing: Rizamo.AccountBilling;
     followers: number;
@@ -35,7 +35,7 @@ export interface Account {
 }
 
 export namespace Account {
-    /** connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again. */
+    /** connected: works. expiring: still works, until `reconnectBy`: reconnect before then. disconnected: the network revoked access; reconnect to publish again. */
     export const Status = {
         Connected: "connected",
         Expiring: "expiring",
@@ -58,6 +58,7 @@ export namespace Account {
         Discord: "discord",
         Mastodon: "mastodon",
         Slack: "slack",
+        Wordpress: "wordpress",
     } as const;
     export type Login = (typeof Login)[keyof typeof Login];
 

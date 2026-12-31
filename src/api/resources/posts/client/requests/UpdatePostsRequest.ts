@@ -33,6 +33,8 @@ export interface UpdatePostsRequest {
     targets?: UpdatePostsRequest.Targets.Item[];
     /** Also edit targets already live, where the network allows it. Each one's result is in `edits`. */
     applyToPublished?: boolean;
+    /** WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so. */
+    overwrite?: boolean;
 }
 
 export namespace UpdatePostsRequest {

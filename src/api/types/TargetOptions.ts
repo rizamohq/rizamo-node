@@ -18,6 +18,7 @@ export interface TargetOptions {
     discord?: TargetOptions.Discord | undefined;
     mastodon?: TargetOptions.Mastodon | undefined;
     slack?: TargetOptions.Slack | undefined;
+    wordpress?: TargetOptions.Wordpress | undefined;
 }
 
 export namespace TargetOptions {
@@ -559,5 +560,39 @@ export namespace TargetOptions {
         username?: string | undefined;
         /** The picture the message shows, by a link to an image. Left out: the workspace's icon. */
         pictureUrl?: string | undefined;
+    }
+
+    export interface Wordpress {
+        /** Required: the article's title, up to 300 characters. */
+        title?: string | undefined;
+        /** Required: the article, in Markdown or HTML (`bodyFormat`), up to 200,000 characters. It goes to the site as WordPress blocks, so it can be edited there. Images at a public address are copied to the site's library. The post's own text is never part of it. */
+        body?: string | undefined;
+        /** What the body is written in. Left out: markdown. */
+        bodyFormat?: Wordpress.BodyFormat | undefined;
+        /** A summary the site shows in lists, up to 2,000 characters. Left out: WordPress takes the article's first words. */
+        excerpt?: string | undefined;
+        /** The end of the article's address, in lowercase letters, numbers and hyphens: `opening-in-lisbon`. Left out: WordPress makes it from the title. One the site already uses gets a number after it. */
+        slug?: string | undefined;
+        /** Up to 20 categories, by name. GET /v1/accounts/{id}/wordpress/site lists the site's. One it does not have is added when the connected user may (Editors and Administrators), and refused before anything is sent when not. Left out: the site's default. */
+        categories?: string[] | undefined;
+        /** Up to 50 tags, by name. One the site does not have is added; on a site connected through WordPress.com, only when the connected user may add categories. */
+        tags?: string[] | undefined;
+        /** Who the article is by, from `authors` in GET /v1/accounts/{id}/wordpress/site. Left out: the user the site was connected with. */
+        authorId?: number | undefined;
+        /** The title for search engines, kept by the site's SEO plugin: Yoast SEO (29 or later), Rank Math, All in One SEO or SEOPress. On a site with none, or connected through WordPress.com, it is left out and the target says so. */
+        seoTitle?: string | undefined;
+        /** The description for search engines, kept as `seoTitle` is. */
+        seoDescription?: string | undefined;
+        /** Leaves the article as a draft on the site, for a person to publish there. Left out, or false: it goes live. */
+        draft?: boolean | undefined;
+    }
+
+    export namespace Wordpress {
+        /** What the body is written in. Left out: markdown. */
+        export const BodyFormat = {
+            Markdown: "markdown",
+            Html: "html",
+        } as const;
+        export type BodyFormat = (typeof BodyFormat)[keyof typeof BodyFormat];
     }
 }

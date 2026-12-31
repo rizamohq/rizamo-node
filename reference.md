@@ -1062,6 +1062,71 @@ await client.accounts.slackChannels({
 </dl>
 </details>
 
+<details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">wordpressSite</a>({ ...params }) -> Rizamo.WordPressSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What an article on a WordPress account chooses from, read from the site now and never kept: its categories, who an article can be by, the SEO plugin it uses, its time zone, and what the connected user's role lets Rizamo do there.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.accounts.wordpressSite({
+    id: "acc_01mdq4t8h2k6rbv9n3x5wyz7cf"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Rizamo.WordpressSiteAccountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.accounts.<a href="/src/api/resources/accounts/client/Client.ts">searchMusic</a>({ ...params }) -> Rizamo.SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>

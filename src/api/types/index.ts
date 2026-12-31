@@ -79,3 +79,6 @@ export * from "./WebhookEndpoint.js";
 export * from "./WebhookEventType.js";
 export * from "./WebhookReplay.js";
 export * from "./WebhookSecret.js";
+export * from "./WordPressAuthor.js";
+export * from "./WordPressCategory.js";
+export * from "./WordPressSite.js";

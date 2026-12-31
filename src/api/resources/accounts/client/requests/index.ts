@@ -17,3 +17,4 @@ export type { SuggestHashtagsAccountsRequest } from "./SuggestHashtagsAccountsRe
 export type { TiktokCreatorInfoAccountsRequest } from "./TiktokCreatorInfoAccountsRequest.js";
 export type { UpdateAccountsRequest } from "./UpdateAccountsRequest.js";
 export type { UpdateXAccountsRequest } from "./UpdateXAccountsRequest.js";
+export type { WordpressSiteAccountsRequest } from "./WordpressSiteAccountsRequest.js";
