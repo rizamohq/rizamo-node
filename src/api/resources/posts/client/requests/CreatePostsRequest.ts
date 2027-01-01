@@ -28,7 +28,7 @@ import type * as Rizamo from "../../../../index.js";
 export interface CreatePostsRequest {
     /** The profile (`prof_`) the post is for: the brand whose accounts it goes to. */
     profileId: string;
-    /** The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). */
+    /** The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`. */
     text: string;
     /** Where the post goes, up to 100. Each target is one account and format: one Instagram account can take a reel and a story of the same post. */
     targets: CreatePostsRequest.Targets.Item[];
@@ -57,12 +57,12 @@ export namespace CreatePostsRequest {
             accountId: string;
             /** Left out, it follows the media: one video is a reel or video, several images a carousel, otherwise a feed post. */
             format?: Rizamo.PostFormat | undefined;
-            /** Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. */
+            /** Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. `{{articleUrl}}` is the address of the post's WordPress article, as in the post's `text`. */
             text?: (string | null) | undefined;
             /** Its own media (`med_`) instead of the post's. */
             mediaIds?: (string[] | null) | undefined;
             options?: Rizamo.TargetOptions | undefined;
-            /** Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. */
+            /** Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. `{{articleUrl}}` works in it. */
             firstComment?: (string | null) | undefined;
             /** Its own chain instead of the post's, on a network that publishes chains (Threads). An empty list sends the first post alone. */
             chain?: (Item.Chain.Item[] | null) | undefined;

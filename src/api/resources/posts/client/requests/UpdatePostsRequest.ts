@@ -67,12 +67,12 @@ export namespace UpdatePostsRequest {
             accountId: string;
             /** Left out, it follows the media: one video is a reel or video, several images a carousel, otherwise a feed post. */
             format?: Rizamo.PostFormat | undefined;
-            /** Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. */
+            /** Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. `{{articleUrl}}` is the address of the post's WordPress article, as in the post's `text`. */
             text?: (string | null) | undefined;
             /** Its own media (`med_`) instead of the post's. */
             mediaIds?: (string[] | null) | undefined;
             options?: Rizamo.TargetOptions | undefined;
-            /** Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. */
+            /** Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. `{{articleUrl}}` works in it. */
             firstComment?: (string | null) | undefined;
             /** Its own chain instead of the post's, on a network that publishes chains (Threads). An empty list sends the first post alone. */
             chain?: (Item.Chain.Item[] | null) | undefined;
